@@ -1,0 +1,2903 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>135-Day AI Roadmap – తెలుగు వివరణలు – Phase 10 (Resume Interview — Explain Every Concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fb;--panel:#fff;--text:#1b2433;--muted:#5d6b82;--line:#e3e8f0;--accent:#4f46e5;--soft:#eceafd;--ok:#16a34a;--warn:#fff4e0;--warnb:#b45309;--code:#0f172a;--codet:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1320;--panel:#161d2e;--text:#e6ebf5;--muted:#93a1ba;--line:#26304a;--accent:#8b8cff;--soft:#232a52;--warn:#33270f;--warnb:#f5b04c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.85 "Noto Sans Telugu",system-ui,sans-serif}
+.wrap{width:100%;max-width:100%;margin:0;padding:12px 24px 80px;box-sizing:border-box}
+h1{font-size:1.7rem;line-height:1.3;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.tools input{flex:1;min-width:200px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit}
+.tools button{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font:inherit}
+.day{margin:28px 0 8px;font-size:1.25rem;color:var(--accent);border-bottom:2px solid var(--soft);padding-bottom:6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open]>summary::before{content:"▾ "}
+summary small{display:block;font-weight:400;color:var(--muted)}
+.body{padding:0 18px 16px;border-top:1px solid var(--line)}
+.body h4{margin:16px 0 4px;color:var(--accent);font-size:1rem}
+.body p{margin:4px 0}
+pre{background:var(--code);color:var(--codet);padding:12px 14px;border-radius:10px;overflow-x:auto;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+.mistake{background:var(--warn);border-left:4px solid var(--warnb);padding:8px 12px;border-radius:8px;margin-top:12px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+.hide{display:none}
+
+.tools-row { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; margin-top: 6px; }
+.tab-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; font: 14px/1.4 inherit; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+.tab-btn:hover { border-color: var(--accent); }
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+.tab-badge { background: var(--soft); color: var(--accent); padding: 1px 7px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+.tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); color: #fff; }
+.tab-btn[data-tab="archive"].active { background: #475569; color: #fff; border-color: #475569; }
+.explain-tabs{display:flex;gap:8px;margin:4px 0 14px;border-bottom:1px solid var(--line)}.explain-tab{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--soft);color:var(--text);padding:7px 14px;cursor:pointer;font:inherit}.explain-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}.explain-pane[hidden]{display:none}
+
+
+.progress-container { width: 100%; margin-top: 6px; }
+.progress-wrap { width: 100%; background: var(--line); border-radius: 8px; height: 8px; overflow: hidden; }
+.progress-bar { height: 100%; background: var(--ok); width: 0%; transition: width 0.3s; }
+.progress-meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; }
+
+summary { display: flex !important; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.summary-content { flex: 1; min-width: 0; }
+.status-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 14px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid transparent; user-select: none; transition: all 0.2s; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+.pill-start { background: var(--soft); color: var(--muted); border-color: var(--line); }
+.pill-progress { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+.pill-done { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+.pill-archive { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+@media (prefers-color-scheme: dark) {
+  .pill-progress { background: #451a03; color: #fde68a; border-color: #78350f; }
+  .pill-done { background: #052e16; color: #86efac; border-color: #14532d; }
+  .pill-archive { background: #1e293b; color: #94a3b8; border-color: #334155; }
+}
+
+.status-icon-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--soft);
+  padding: 3px 6px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+  user-select: none;
+}
+.st-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12.5px;
+  padding: 0;
+  transition: all 0.18s ease;
+  line-height: 1;
+  opacity: 0.45;
+}
+.st-icon-btn:hover {
+  opacity: 1;
+  transform: scale(1.15);
+  background: var(--panel);
+}
+.st-icon-btn.active {
+  opacity: 1;
+  transform: scale(1.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+}
+.st-icon-btn.btn-start.active {
+  background: var(--panel);
+  border-color: var(--line);
+}
+.st-icon-btn.btn-progress.active {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+.st-icon-btn.btn-done.active {
+  background: #dcfce7;
+  border-color: #10b981;
+}
+.st-icon-btn.btn-archive.active {
+  background: var(--panel);
+  border-color: var(--muted);
+}
+@media (prefers-color-scheme: dark) {
+  .st-icon-btn.btn-start.active {
+    background: #1e293b;
+    border-color: #475569;
+  }
+  .st-icon-btn.btn-progress.active {
+    background: #451a03;
+    border-color: #b45309;
+  }
+  .st-icon-btn.btn-done.active {
+    background: #064e3b;
+    border-color: #059669;
+  }
+  .st-icon-btn.btn-archive.active {
+    background: #1e293b;
+    border-color: #64748b;
+  }
+}
+details.t[data-status="archive"] { opacity: 0.65; border-style: dashed; }
+details.t[data-status="archive"]:hover { opacity: 1; }
+.empty-tab-msg { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; margin: 20px 0; font-size: 15px; }
+
+
+.steps-box { display: flex; flex-direction: column; gap: 8px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 10px 0 14px; }
+.step-row { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.6; }
+.step-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+
+pre { position: relative; padding-top: 36px; }
+.copy-code-btn { position: absolute; top: 6px; right: 8px; padding: 3px 9px; font-size: 11.5px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.12); color: var(--codet); cursor: pointer; transition: all 0.2s; font-family: system-ui, sans-serif; }
+.copy-code-btn:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.4); }
+.copy-code-btn.copied { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+.font-ctrls { display: flex; gap: 4px; }
+.font-ctrls button { padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
+.font-ctrls button:hover { border-color: var(--accent); }
+
+
+/* === Super Compact Header & Popup Modal === */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 8px 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top-nav-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav-back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+.nav-back-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--soft);
+}
+.nav-phase-badge {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--soft);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.nav-days-text {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .nav-days-text { display: none; }
+}
+
+.nav-center {
+  flex: 1;
+  max-width: 360px;
+}
+.nav-search-box {
+  position: relative;
+  width: 100%;
+}
+.nav-search-box input {
+  width: 100%;
+  padding: 6px 12px 6px 32px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: 13.5px/1.4 inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.nav-search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+.nav-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.nav-popup-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-popup-pill:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+}
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  display: inline-block;
+}
+.pill-arrow {
+  font-size: 10px;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+/* Page Title Bar */
+.page-title-bar {
+  margin: 6px 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.page-title-bar h1 {
+  font-size: 1.45rem;
+  line-height: 1.3;
+  margin: 0 0 4px;
+}
+.page-title-bar .sub {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 0;
+}
+
+/* Modal Overlay & Card */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.modal-overlay.hide {
+  display: none;
+}
+.modal-card {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  animation: modalPop 0.2s ease-out;
+}
+@keyframes modalPop {
+  0% { transform: scale(0.96) translateY(8px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.modal-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.modal-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.modal-phase-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  display: block;
+}
+.modal-close-btn {
+  background: var(--soft);
+  border: none;
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.modal-close-btn:hover {
+  background: var(--line);
+  color: var(--accent);
+}
+.modal-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.modal-section-head {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.progress-card {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.progress-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.prog-card-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.prog-card-pct {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ok);
+}
+.modal-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.modal-action-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.modal-action-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.font-ctrl-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.font-ctrl-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.modal-index-link {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.modal-index-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.modal-done-btn {
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+.modal-done-btn:hover {
+  opacity: 0.9;
+}
+
+
+/* Profile Switcher Styles */
+.nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.nav-prof-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-prof-pill:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+}
+.prof-avatar { font-size: 13.5px; }
+.prof-arrow { font-size: 11px; color: var(--muted); margin-left: 2px; }
+
+.user-section {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.user-toggle-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+.user-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: all 0.2s;
+}
+.user-btn:hover {
+  border-color: var(--accent);
+}
+.user-btn.active {
+  border-color: var(--accent);
+  background: var(--panel);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+.user-avatar { font-size: 22px; flex-shrink: 0; }
+.user-btn-info { display: flex; flex-direction: column; min-width: 0; }
+.user-name { font-weight: 700; font-size: 14px; color: var(--text); }
+.user-summary { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.user-btn.active .user-name { color: var(--accent); }
+.user-btn.active .user-summary { color: var(--ok); font-weight: 600; }
+
+.profile-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(50px);
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+  z-index: 2000;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.profile-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+.wrap { width: 100%; max-width: 100%; margin: 0; padding: 12px 24px 80px; box-sizing: border-box; }
+.day:first-of-type { margin-top: 8px; }
+
+
+/* === Collapsible Day Sections === */
+.day-sec {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 12px 0;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.day-sec[open] {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+.day-summary {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  background: var(--panel);
+  gap: 12px;
+}
+.day-summary::-webkit-details-marker { display: none; }
+.day-summary::before { display: none !important; }
+.day-sec[open] > .day-summary::before { display: none !important; }
+
+.day-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.day-chevron {
+  font-size: 13px;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.day-sec[open] > .day-summary .day-chevron {
+  transform: rotate(90deg);
+}
+.day-heading-text {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+.day-sec[open] > .day-summary .day-heading-text {
+  color: var(--accent);
+}
+
+.day-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.day-progress-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--soft);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  transition: all 0.2s;
+}
+.day-progress-badge.all-done {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+.day-progress-badge.has-done {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  .day-progress-badge.all-done {
+    background: #052e16;
+    color: #86efac;
+    border-color: #14532d;
+  }
+}
+
+.day-body {
+  padding: 8px 16px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+
+/* Notes Box Styling */
+.topic-notes-box {
+  margin-top: 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.notes-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.notes-status-hint {
+  font-size: 11.5px;
+  color: var(--ok);
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-weight: 600;
+}
+.notes-status-hint.saved {
+  opacity: 1;
+}
+.notes-textarea {
+  width: 100%;
+  min-height: 60px;
+  max-height: 220px;
+  resize: vertical;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: 13.5px/1.5 inherit;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.notes-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+.note-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+/* Backup & Sync Modal Section */
+.backup-section {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.backup-btns-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.backup-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.backup-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+/* Next / Previous Topic Navigation Footer */
+.topic-nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  flex-wrap: wrap;
+}
+.topic-nav-left, .topic-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.t-nav-btn {
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.t-nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--soft);
+}
+.t-nav-btn.btn-complete-next {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+}
+.t-nav-btn.btn-complete-next:hover {
+  opacity: 0.9;
+  border-color: var(--ok);
+}
+.t-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Top Bar Resume / Next Button */
+.nav-prev-btn, .nav-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  border: 1px solid var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-prev-btn:hover, .nav-resume-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+@media (max-width: 700px) {
+  .nav-prev-btn, .nav-resume-btn { display: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="top-nav">
+  <div class="top-nav-wrap">
+    <div class="nav-left">
+      <a href="telugu-index.html" class="nav-back-link" title="అన్ని phases ఇండెక్స్ డాష్‌బోర్డ్‌కి వెళ్లండి">←</a>
+      <span class="nav-phase-badge">Phase 10</span>
+      <span class="nav-days-text">Days 146–152 · 101 Topics</span>
+    </div>
+    <div class="nav-center">
+      <div class="nav-search-box">
+        <span class="nav-search-icon">🔍</span>
+        <input id="q" type="search" placeholder="ఈ Phase లోని topics వెతకండి… (/ key)" autocomplete="off">
+      </div>
+    </div>
+    <div class="nav-right">
+      <button id="nav-prof-btn" class="nav-prof-pill" title="చదువుతున్న వ్యక్తిని మార్చండి">
+        <span id="nav-prof-avatar" class="prof-avatar">👨‍💻</span>
+        <span id="nav-prof-name">Naveen</span>
+        <span class="prof-arrow">▾</span>
+      </button>
+      <button id="nav-popup-btn" class="nav-popup-pill" title="సెట్టింగ్స్ & ప్రోగ్రెస్ మెనూ తెరవండి">
+        <span class="pill-dot"></span>
+        <span id="nav-status-counts">0 / 101</span>
+        <span id="nav-status-pct" style="color:var(--ok);font-weight:700">0%</span>
+        <span class="pill-arrow">⚙️</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<div id="header-modal" class="modal-overlay hide">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h3 class="modal-title">Phase 10: Resume Interview — Explain Every Concept</h3>
+        <span class="modal-phase-meta">Day 146–152 · మొత్తం 101 టాపిక్స్</span>
+      </div>
+      <button id="close-modal-btn" class="modal-close-btn" title="మూసివేయి (Esc)">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section user-section">
+        <div class="modal-section-head">చదువుతున్న వ్యక్తి (Active Learner Profile):</div>
+        <div class="user-toggle-wrap">
+          <button class="user-btn active" data-user="naveen">
+            <span class="user-avatar">👨‍💻</span>
+            <div class="user-btn-info">
+              <span class="user-name">Naveen</span>
+              <span id="user-naveen-summary" class="user-summary">0% పూర్తయింది</span>
+            </div>
+          </button>
+          <button class="user-btn" data-user="durga">
+            <span class="user-avatar">👩‍💻</span>
+            <div class="user-btn-info">
+              <span class="user-name">Durga</span>
+              <span id="user-durga-summary" class="user-summary">0% పూర్తయింది</span>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="modal-section progress-card">
+        <div class="progress-card-top">
+          <span class="prog-card-title">అభ్యసన పురోగతి (Progress)</span>
+          <span id="prog-pct" class="prog-card-pct">0% పూర్తయింది</span>
+        </div>
+        <div class="progress-wrap"><div id="prog-bar" class="progress-bar"></div></div>
+        <div class="progress-meta">
+          <span id="prog-ratio">0 / 101 టాపిక్స్ పూర్తయ్యాయి</span>
+          <span id="prog-breakdown">⏳ 0 చదువుతున్నారు · 📦 0 ఆర్కైవ్</span>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-head">టాపిక్స్ ఫిల్టర్ చేయండి (Filter by Status):</div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="all">అన్నీ (All) <span class="tab-badge" id="cnt-all">0</span></button>
+          <button class="tab-btn" data-tab="start">ప్రారంభించు (Start) <span class="tab-badge" id="cnt-start">0</span></button>
+          <button class="tab-btn" data-tab="progress">చదువుతున్నా (In Progress) ⏳ <span class="tab-badge" id="cnt-progress">0</span></button>
+          <button class="tab-btn" data-tab="done">పూర్తయింది (Completed) ✅ <span class="tab-badge" id="cnt-done">0</span></button>
+          <button class="tab-btn" data-tab="archive">ఆర్కైవ్ (Archive) 📦 <span class="tab-badge" id="cnt-archive">0</span></button>
+        </div>
+      </div>
+      <div class="modal-section backup-section">
+        <div class="modal-section-head">వేరే బ్రౌజర్‌లో వాడుకోవడానికి (Backup & Sync):</div>
+        <div class="backup-btns-row">
+          <button id="export-backup-btn" class="backup-btn"><span>📥</span> బ్యాకప్ డౌన్‌లోడ్ (Export)</button>
+          <label class="backup-btn" style="margin:0;cursor:pointer"><span>📤</span> బ్యాకప్ లోడ్ (Import)
+            <input id="import-backup-input" type="file" accept=".json" style="display:none">
+          </label>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-head">పేజీ నియంత్రణలు (Page Controls):</div>
+        <div class="modal-actions-row">
+          <button id="all" class="modal-action-btn"><span>📂</span> అన్నీ తెరువు / మూసివేయి</button>
+          <div class="font-ctrl-wrap">
+            <span class="font-ctrl-label">ఫాంట్ సైజ్:</span>
+            <div class="font-ctrls">
+              <button id="font-dec" title="చిన్న ఫాంట్">A-</button>
+              <button id="font-reset" title="సాధారణ ఫాంట్">A</button>
+              <button id="font-inc" title="పెద్ద ఫాంట్">A+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="telugu-index.html" class="modal-index-link">← అన్ని phases ఇండెక్స్ డాష్‌బోర్డ్</a>
+      <button id="done-modal-btn" class="modal-done-btn">పూర్తయింది (Done)</button>
+    </div>
+  </div>
+</div>
+
+<div class="page-title-bar">
+  <h1>135-Day AI Engineering Roadmap<br>Phase 10: Resume Interview — Explain Every Concept</h1>
+  <p class="sub">రెజ్యూమ్‌లోని ప్రతి కాన్సెప్ట్‌కు ఒక కార్డు. తెలుగులో అర్థం, ఇంగ్లీషులో ఇంటర్వ్యూ వాక్యం. షిప్ చేశాను అని చెప్పేది Sightview, Chotanews, మరియు పేరు పెట్టిన పాత ఉద్యోగాలు మాత్రమే.</p>
+</div>
+<details class="day-sec" data-day="146">
+  <summary class="day-summary">
+    <div class="day-title-wrap">
+      <span class="day-chevron">▸</span>
+      <span class="day-heading-text">Day 146: How to explain this resume (ఇంటర్వ్యూలో రెజ్యూమ్‌ను ఎలా తెరవాలి, ఏది షిప్ చేశాను అని చెప్పాలి)</span>
+    </div>
+    <div class="day-badge-wrap">
+      <span class="day-progress-badge" id="day-badge-146">0/8</span>
+    </div>
+  </summary>
+  <div class="day-body">
+    <span class="global-search-anchor" id="global-topic-10-1"></span><details class="t" id="p10-t1"><summary>1. 30-second introduction<small>ముప్పై సెకన్ల పరిచయం</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మొదటి ప్రశ్న &#x27;మీ గురించి చెప్పండి&#x27; అయితే టూల్స్ లిస్ట్ చదవకూడదు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>మొదట సంవత్సరాలు, తర్వాత రెండు AI సిస్టమ్స్, చివరకు ఒక ఆర్కిటెక్చర్ నిర్ణయం. టూల్ పేర్లు అడిగితేనే చెప్పండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+I am a Generative AI engineer with 15 years of backend work and 2 years 3 months of professional AI delivery. From August 2024 to April 2026 I built Chotanews, a news platform that validates social posts before a model drafts a structured article. From May to October 2026 I built Sightview&#x27;s optical platform: MySQL stays the system of record, and a FastAPI service answers from product and prescription rows through LangChain and LangGraph. The model does not write a prescription.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> మొదటి నిమిషంలో CrewAI, Pinecone, RAGAS అని వరుసగా చదవడం. అడిగే వ్యక్తికి ఆర్కిటెక్చర్ కనిపించదు.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-2"></span><details class="t" id="p10-t2"><summary>2. Two years and three months of professional AI<small>రెండేళ్ల మూడు నెలల ప్రొఫెషనల్ AI ని ఎలా లెక్కించాలి</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఫీడ్‌బ్యాక్ ఇదే: 2+ years of professional GenAI కనిపించడం లేదు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>లెక్క: Signitives Soft, Aug 2024 నుండి Apr 2026 వరకు 1 సంవత్సరం 9 నెలలు, Chotanews. Sightview, May 2026 నుండి Oct 2026 వరకు 6 నెలలు, optical RAG. కలిపి 2 సంవత్సరాల 3 నెలలు. 2021 Apple forecasting classical ML. దాన్ని GenAI అని పిలవకండి. LangChain, LangGraph, RAG పేర్లు Sightview లో ఉన్నాయి. Chotanews లో AI అంటే ingest, validation, తర్వాత structured news draft.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+The two-year claim is two jobs, not one model. Chotanews is one year nine months: collect, validate, then draft structured news. Sightview is six months of Generative AI on optical records, using LangChain, LangGraph, and RAG. Together that is two years and three months, August 2024 to October 2026. The 2021 Apple work was pandas and scikit-learn forecasting. I keep that separate from Generative AI.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> Chotanews ను LangGraph ప్రాజెక్ట్ అని చెప్పడం, లేదా 15 సంవత్సరాలను GenAI సంవత్సరాలుగా చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-3"></span><details class="t" id="p10-t3"><summary>3. Tool list versus architecture<small>టూల్ లిస్ట్ కాదు, ఆర్కిటెక్చర్ చెప్పాలి</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>రెండో ఫీడ్‌బ్యాక్: పేర్లు ఎక్కువ, ఎంటర్‌ప్రైజ్ ఇంప్లిమెంటేషన్ తక్కువ.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ఆర్కిటెక్చర్ అంటే నాలుగు వాక్యాలు: డేటా ఎక్కడ ఉంటుంది, మోడల్ ఏ సర్వీస్, మధ్యలో ఏ API, ఏ రికార్డ్‌ను మోడల్ మార్చకూడదు. పేరు అడిగితే ఆ పేరు ఏమిటి, ఎప్పుడు ఎంచుకుంటాను అని చెప్పండి. ప్రొడక్షన్‌లో వాడాను అని చెప్పేది రెజ్యూమ్ జాబ్ బుల్లెట్‌లో ఉన్న స్టాక్ మాత్రమే.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+I separate the catalog from the design. The design is: the business database is the system of record, the model sits behind a REST service, and a write happens only after a human or a validation gate. The long skill list is the set of tools I can explain. I claim production use only where the job bullet names that tool.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి స్కిల్‌కు &#x27;ప్రొడక్షన్‌లో వాడాను&#x27; అని ఒకే వాక్యం వాడడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-4"></span><details class="t" id="p10-t4"><summary>4. System of record<small>సిస్టమ్ ఆఫ్ రికార్డ్ — నిజం ఏ డేటాబేస్‌లో ఉంటుంది</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఎంటర్‌ప్రైజ్ ప్రశ్న: మోడల్ సమాధానం తప్పు అయితే అసలు డేటా ఎవరి దగ్గర ఉంటుంది?</p>
+<h4>సరళమైన వివరణ</h4>
+<p>System of record అంటే బిజినెస్ నిజం నిల్వ ఉండే డేటాబేస్. Sightview లో అది MySQL: ప్రొడక్ట్, ప్రిస్క్రిప్షన్, కస్టమర్. LLM సమాధానం ఒక వ్యూ. అది MySQL ను అప్‌డేట్ చేయదు. చెప్పేటప్పుడు &#x27;మోడల్ చదువుతుంది, అప్లికేషన్ రాస్తుంది&#x27; అని విడదీయండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+On Sightview, MySQL is the system of record for products, prescriptions, and customers. The LLM reads those rows and answers. It does not update them. A prescription change still goes through the Laravel application.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> వెక్టర్ డేటాబేస్‌ను సిస్టమ్ ఆఫ్ రికార్డ్ అని పిలవడం. అది సెర్చ్ ఇండెక్స్. నిజం అక్కడ లేదు.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-5"></span><details class="t" id="p10-t5"><summary>5. REST boundary in front of the model<small>మోడల్ ముందు REST సరిహద్దు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>Laravel పేజీ నేరుగా మోడల్‌ను పిలిస్తే కీలు, ప్రాంప్ట్, రీట్రై లాజిక్ UI లోకి వెళ్తాయి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>బిజినెస్ యాప్ FastAPI ఎండ్‌పాయింట్‌ను మాత్రమే పిలుస్తుంది. ఆ సర్వీస్ లోపల రికార్డ్ లోడ్, రిట్రీవల్, ప్రాంప్ట్, మోడల్ కాల్ జరుగుతాయి. UI కి సమాధానం మరియు వాడిన రికార్డ్ ఐడీ వస్తాయి. మోడల్ మారిస్తే యాప్ మారదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+The Laravel app never calls the model. It calls a FastAPI endpoint. That service loads the MySQL row, builds the prompt, and returns the answer. Swapping the model does not change the business application.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఫ్రంట్‌ఎండ్ నుండి నేరుగా API కీ తో మోడల్‌ను పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-6"></span><details class="t" id="p10-t6"><summary>6. Quality gate<small>క్వాలిటీ గేట్ — తప్పు కంటెంట్ ముందుకు వెళ్లకూడదు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>AI పైప్‌లైన్‌లో చెడు ఇన్‌పుట్ నేరుగా పబ్లిష్ అయితే సిస్టమ్ నమ్మకం పోతుంది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>గేట్ అంటే తర్వాతి దశకు వెళ్లే ముందు పాస్/ఫెయిల్. Chotanews లో sanity check, content validation, noise filter పాస్ అయితేనే మోడల్ న్యూస్ రికార్డ్ డ్రాఫ్ట్ చేస్తుంది. ఫెయిల్ అయిన పోస్ట్ పబ్లిషింగ్ API కి వెళ్లదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+On Chotanews a post has to pass sanity check, content validation, and noise filtering before the model drafts a news record. A failed post never reaches the publishing API.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> మోడల్‌ను ఫిల్టర్‌గా వాడి, విఫలమైన పోస్ట్‌ను కూడా పబ్లిష్ చేయడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-7"></span><details class="t" id="p10-t7"><summary>7. Classical ML is not Generative AI<small>2021 Apple ఫోర్కాస్టింగ్ GenAI కాదు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఇంటర్వ్యూయర్ సంవత్సరాలు లెక్కిస్తాడు. 2021 ను కలిపితే అబద్ధం అవుతుంది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ఆ ప్రాజెక్ట్ pandas, NumPy, scikit-learn తో డిమాండ్ ఫోర్కాస్ట్. అది supervised classical ML. LLM, ప్రాంప్ట్, RAG అక్కడ లేవు. అడిగితే గర్వంగా చెప్పండి, పేరు మాత్రం వేరుగా ఉంచండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+In 2021 I integrated classical machine-learning forecasts for Apple device demand, using pandas, NumPy, and scikit-learn behind APIs. That is not Generative AI. My GenAI work starts with Chotanews in 2024 and the Sightview RAG service in 2026.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> scikit-learn ఫోర్కాస్ట్‌ను LLM ఫైన్-ట్యూనింగ్ అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-8"></span><details class="t" id="p10-t8"><summary>8. Human-in-the-loop confirmation<small>మనిషి ధృవీకరణ తర్వాతే రాత</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మోడల్ డబ్బు, ప్రిస్క్రిప్షన్, పబ్లిష్ వంటి రాతలు తానే చేస్తే ప్రమాదం.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>మోడల్ ప్రతిపాదిస్తుంది. మనిషి లేదా ఇప్పటికే ఉన్న అప్లికేషన్ పాత్ రాస్తుంది. Sightview లో ప్రిస్క్రిప్షన్ రాత Laravel పాత్. MyNests డిజైన్‌లో లెడ్జర్ రాతకు కన్ఫర్మేషన్ ఉంటుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+The model can propose. It does not commit. On Sightview a prescription change stays on the Laravel path. On the MyNests design, a ledger write waits until a person confirms.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> చాట్‌లో &#x27;అవును&#x27; అన్న మాటను డేటాబేస్ కమిట్ అని నమ్మడం. కన్ఫర్మ్ ఒక ప్రత్యేక అప్లికేషన్ దశ.</div>
+</div></details>
+  </div>
+</details>
+
+<details class="day-sec" data-day="147">
+  <summary class="day-summary">
+    <div class="day-title-wrap">
+      <span class="day-chevron">▸</span>
+      <span class="day-heading-text">Day 147: Large language models on the resume (LLM, ప్రాంప్ట్, మోడల్ విక్రేతలు, లోకల్ మోడల్స్, వాయిస్ మరియు మల్టీమోడల్)</span>
+    </div>
+    <div class="day-badge-wrap">
+      <span class="day-progress-badge" id="day-badge-147">0/16</span>
+    </div>
+  </summary>
+  <div class="day-body">
+    <span class="global-search-anchor" id="global-topic-10-9"></span><details class="t" id="p10-t9"><summary>1. Generative AI<small>జనరేటివ్ AI — కొత్త టెక్స్ట్ లేదా నిర్మాణాన్ని తయారు చేయడం</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఇంటర్వ్యూయర్ GenAI ను క్లాసిఫికేషన్ నుండి వేరు చేయమంటాడు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Generative AI కొత్త కంటెంట్‌ను పుట్టిస్తుంది: సమాధానం, సారాంశం, JSON రికార్డ్. క్లాసిఫయర్ కేవలం లేబుల్ ఇస్తుంది. Sightview సమాధానం జనరేట్ చేస్తుంది. Chotanews పాస్ అయిన పోస్ట్ నుండి హెడ్‌లైన్, సారాంశం, సోర్స్, టైమ్ తో న్యూస్ రికార్డ్ డ్రాఫ్ట్ చేస్తుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Generative AI produces new text or a new structure. On Sightview it writes an answer from product and prescription rows. On Chotanews it drafts a news record after the post has passed validation. Classification and forecasting are not this.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి AI ను GenAI అని పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-10"></span><details class="t" id="p10-t10"><summary>2. Large Language Model (LLM)<small>లార్జ్ లాంగ్వేజ్ మోడల్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>LLM అంటే ఏమిటి అని ఒక వాక్యంలో అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>LLM తర్వాతి టోకెన్‌ను అంచనా వేసే న్యూరల్ నెట్. అది డేటాబేస్ కాదు. దాని జ్ఞానం ట్రైనింగ్ కటాఫ్ వరకు. కంపెనీ రికార్డులు ఇవ్వాలంటే RAG లేదా టూల్ కాల్ కావాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+An LLM predicts the next token. It is not a database. For Sightview product and prescription facts I retrieve the MySQL rows and put them in the prompt, instead of hoping the model remembers them.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> మోడల్ శిక్షణలో లేని నిన్నటి ధరను అది &#x27;తెలుసు&#x27; అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-11"></span><details class="t" id="p10-t11"><summary>3. Prompt engineering<small>ప్రాంప్ట్ ఇంజనీరింగ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ప్రాంప్ట్ అంటే కేవలం మంచి ఇంగ్లీషు అనుకుంటారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ప్రాంప్ట్‌లో పాత్ర, ఇన్‌పుట్ రికార్డులు, అవుట్‌పుట్ ఆకారం, చేయకూడని పని ఉంటాయి. Sightview ప్రాంప్ట్: ఈ రోలు నుండి మాత్రమే చెప్పు, లేని లెన్స్‌ను కల్పించకు, ప్రిస్క్రిప్షన్‌ను అప్‌డేట్ చేయకు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+I treat the prompt as a contract. It names the role, pastes the retrieved rows, sets the output shape, and forbids inventing a product or writing a prescription.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> యూజర్ వాక్యాన్ని నేరుగా మోడల్‌కు పంపి, సిస్టమ్ నియమాలు పెట్టకపోవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-12"></span><details class="t" id="p10-t12"><summary>4. OpenAI<small>ఓపెన్‌ఏఐ API</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>హాస్టెడ్ చాట్ మోడల్‌కు ఉదాహరణగా అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>OpenAI హాస్టెడ్ LLM API. మీరు ప్రాంప్ట్ పంపితే టెక్స్ట్ లేదా టూల్ కాల్ వస్తుంది. డేటా వారి క్లౌడ్‌కు వెళ్తుంది. కీని సర్వర్‌లో ఉంచాలి, బ్రౌజర్‌లో కాదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+OpenAI is a hosted model API. I would call it from the FastAPI service, not from the browser, and only with data we are allowed to send to that vendor.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఫ్రంట్‌ఎండ్ లో API కీ పెట్టడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-13"></span><details class="t" id="p10-t13"><summary>5. Azure OpenAI<small>అజూర్ ఓపెన్‌ఏఐ</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఎంటర్‌ప్రైజ్ కస్టమర్ OpenAI కావాలని, డేటా అజూర్ లో ఉండాలని అడుగుతాడు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>అదే తరహా మోడల్స్, మీ అజూర్ సబ్‌స్క్రిప్షన్, ప్రైవేట్ నెట్‌వర్క్, ఎంటర్‌ప్రైజ్ కాంట్రాక్ట్. మోడల్ మారదు. డేటా రెసిడెన్సీ మరియు ఐడెంటిటీ మారతాయి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Azure OpenAI is the enterprise path when the company already lives in Azure and needs a private network and a contract. The application still calls our FastAPI service. Only the provider behind it changes.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> Azure OpenAI ను వేరే మోడల్ ఫ్యామిలీ అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-14"></span><details class="t" id="p10-t14"><summary>6. Amazon Bedrock<small>అమెజాన్ బెడ్‌రాక్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>AWS లో మోడల్‌ను ఎలా పిలుస్తారు అని అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Bedrock AWS లోపల అనేక మోడల్స్‌కు ఒక API. IAM తో అనుమతి. Sightview ఇప్పటికే AWS పై ఉంది కాబట్టి, డేటా AWS లోనే ఉండాలంటే Bedrock ఒక ఎంపిక. అప్లికేషన్ మాత్రం ఇంకా FastAPI వెనుక ఉంటుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Bedrock is how I would call a foundation model inside AWS, with IAM rather than a pasted API key. The Laravel app would still talk only to our service.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి AWS అకౌంట్‌కు Bedrock మోడల్ ఆటోమేటిక్‌గా ఓపెన్ అని అనుకోవడం. మోడల్ యాక్సెస్ ప్రత్యేకంగా ఇవ్వాలి.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-15"></span><details class="t" id="p10-t15"><summary>7. Google Vertex AI and Gemini<small>వర్టెక్స్ AI మరియు జెమినీ</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>గూగుల్ స్టాక్ అడిగితే ఒకే వాక్యంలో విడదీయాలి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Gemini మోడల్. Vertex AI గూగుల్ క్లౌడ్ పై దాన్ని, ఇతర మోడల్స్‌ను, డేటా కంట్రోల్స్‌తో పిలిచే ప్లాట్‌ఫామ్. ఎంపిక కస్టమర్ ఇప్పటికే GCP లో ఉంటే.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Gemini is the model. Vertex AI is the Google Cloud platform around it. I pick it when the customer&#x27;s data and identity are already on GCP.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> Vertex ను ఒక మోడల్ పేరుగా చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-16"></span><details class="t" id="p10-t16"><summary>8. Anthropic Claude<small>ఆంత్రోపిక్ క్లాడ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>రెండో మోడల్ ఎందుకు అని అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Claude మరో హాస్టెడ్ LLM. పొడవైన కాంటెక్స్ట్ మరియు జాగ్రత్తగా అనుసరించే సూచనలకు తరచు ఎంచుకుంటారు. అప్లికేషన్ దాన్ని ప్రొవైడర్‌గా మార్చగలిగితే, బిజినెస్ యాప్ మారదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Claude is another hosted LLM. I would put it behind the same FastAPI contract, and choose it when the team wants a second provider so one outage does not stop the service.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> క్లాడ్ కి డేటాబేస్ అనుమతులు ఇచ్చి, అది నేరుగా MySQL రాయనివ్వడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-17"></span><details class="t" id="p10-t17"><summary>9. Ollama and Llama<small>ఒల్లామా మరియు లామా</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>డేటా బయటకు వెళ్లకూడదు అంటే ఏమి చెప్తారు?</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Llama మెటా తెరిచిన మోడల్ కుటుంబం. Ollama దాన్ని మీ మెషిన్ లేదా మీ సర్వర్‌పై నడిపే రన్‌టైమ్. ప్రిస్క్రిప్షన్ టెక్స్ట్ వెండర్‌కు వెళ్లకూడదు అనుకుంటే లోకల్ మోడల్ ఒక సమాధానం. నాణ్యత చిన్న మోడల్‌పై తగ్గవచ్చు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Llama is the open model family. Ollama runs it on our own machine. I use that path when prescription text must not leave our network. The REST contract stays the same.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> లోకల్ మోడల్ ఆటోమేటిక్‌గా GPT-4 కి సమానం అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-18"></span><details class="t" id="p10-t18"><summary>10. Mistral<small>మిస్ట్రల్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఓపెన్ మోడల్స్‌లో లామా తర్వాత పేరు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Mistral మరో ఓపెన్ వెయిట్ కుటుంబం. చిన్నది, వేగంగా, లైసెన్స్ చూడాలి. ఎంపిక పని మరియు లైసెన్స్ మీద. అప్లికేషన్ ఆర్కిటెక్చర్ మారదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Mistral is another open-weight model family. I would compare it with Llama on answer quality and license, then run the winner behind the same API.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> పేరు విన్నందుకు ప్రొడక్షన్‌లో వాడాను అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-19"></span><details class="t" id="p10-t19"><summary>11. Hugging Face<small>హగ్గింగ్ ఫేస్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మోడల్స్ ఎక్కడ నుండి వస్తాయి అని అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Hugging Face మోడల్ మరియు డేటాసెట్ హబ్, ప్లస్ ట్రాన్స్‌ఫార్మర్స్ లైబ్రరీ. మోడల్ కార్డ్‌లో లైసెన్స్, డేటా, పరిమితులు చదవాలి. దించిన ప్రతి మోడల్‌ను ప్రిస్క్రిప్షన్ డేటాపై పెట్టకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Hugging Face is where I look up a model card: license, training data, and limits. Downloading a model is not the same as approving it for prescription data.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> మోడల్ కార్డ్ చదవకుండా వెయిట్స్ డౌన్‌లోడ్ చేసి కస్టమర్ డేటాపై పెట్టడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-20"></span><details class="t" id="p10-t20"><summary>12. vLLM<small>వీఎల్ఎల్ఎం — మోడల్ సర్వింగ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>చాలా మంది యూజర్లు ఉంటే Ollama చాలదు అని అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>vLLM ఓపెన్ మోడల్స్‌ను GPU పై సర్వ్ చేసే ఇంజిన్. PagedAttention తో KV క్యాష్‌ను పొదుపుగా ఉంచి, ఎక్కువ రిక్వెస్ట్‌లను కలిపి నడుపుతుంది. ఒక డెవలపర్ ల్యాప్‌టాప్‌కు Ollama. షేర్డ్ GPU సర్వీస్‌కు vLLM.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+vLLM is a serving engine for open models. I choose it when many concurrent requests share one GPU. Ollama is the simpler local runtime. I have not needed a shared GPU tier on the two production systems.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఒకే యూజర్ డెమోకు vLLM క్లస్టర్ కావాలి అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-21"></span><details class="t" id="p10-t21"><summary>13. Chain-of-thought<small>చైన్ ఆఫ్ థాట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మోడల్ ఆలోచన చూపించమంటారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>మోడల్‌ను మధ్య దశలు రాయమని అడగడం. లెక్క లేదా బహుళ నియమాల ప్రశ్నకు సహాయపడుతుంది. యూజర్‌కు ఆ దశలను చూపించాల్సిన అవసరం లేదు. తుది సమాధానం వేరు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Chain-of-thought asks the model to write intermediate steps. I would use it for a rule-heavy optical question, and I would not show the scratch work to the staff unless we intend to.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> దాచిన రీజనింగ్ టోకెన్లను యూజర్ సమాధానంగా చూపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-22"></span><details class="t" id="p10-t22"><summary>14. Reasoning models<small>రీజనింగ్ మోడల్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>సాధారణ చాట్ మోడల్ మరియు రీజనింగ్ మోడల్ తేడా.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>రీజనింగ్ మోడల్ సమాధానానికి ముందు ఎక్కువ టోకెన్లు ఖర్చు పెట్టి దశలు నడుపుతుంది. నెమ్మది, ఖరీదు ఎక్కువ. సరళమైన &#x27;ఈ ఫ్రేమ్ ధర ఏమిటి&#x27; ప్రశ్నకు అక్కరలేదు. నియమాలు పెనవేసుకున్న ప్రశ్నకు పనికివస్తుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+A reasoning model spends extra tokens before answering. I would not use it for a simple product lookup. I would consider it when the question combines several optical rules.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి రిక్వెస్ట్‌కు రీజనింగ్ మోడల్ పెట్టి బిల్లు పెంచడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-23"></span><details class="t" id="p10-t23"><summary>15. Whisper<small>విస్పర్ — స్పీచ్ టు టెక్స్ట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>వాయిస్ అడిగితే.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Whisper ఆడియోను టెక్స్ట్‌గా మార్చే మోడల్. అది సమాధానం ఇవ్వదు. తర్వాత ఆ టెక్స్ట్ RAG పైప్‌లైన్‌లోకి వెళ్తుంది. తెలుగు లేదా ఇంగ్లీషు నాణ్యత మోడల్ సైజు మీద ఆధారపడుతుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Whisper turns speech into text. It is not the answering model. The transcript would then go through the same retrieval path as a typed question.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> విస్పర్ సమాధానం కూడా రాస్తుంది అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-24"></span><details class="t" id="p10-t24"><summary>16. Multimodal and vision-language models<small>మల్టీమోడల్ మరియు విజన్-లాంగ్వేజ్ మోడల్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఫోటో పంపితే ఏమవుతుంది అని అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>విజన్-లాంగ్వేజ్ మోడల్ చిత్రం మరియు టెక్స్ట్ రెండూ తీసుకుంటుంది. ఆప్టికల్ డొమైన్‌లో ఫ్రేమ్ ఫోటో నుండి స్టైల్ చెప్పడం ఒక ఉపయోగం. ప్రిస్క్రిప్షన్ నంబర్లు ఫోటో నుండి చదివి MySQL లో రాయడం ప్రమాదం. చదవడం ప్రతిపాదన. రాత అప్లికేషన్ పాత్.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+A vision-language model reads an image plus text. I might use it to describe a frame photo. I would not let it write a prescription value into MySQL from a photo without the existing application check.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఫోటోలో కనిపించిన నంబర్‌ను ధృవీకరణ లేకుండా ప్రిస్క్రిప్షన్‌గా సేవ్ చేయడం.</div>
+</div></details>
+  </div>
+</details>
+
+<details class="day-sec" data-day="148">
+  <summary class="day-summary">
+    <div class="day-title-wrap">
+      <span class="day-chevron">▸</span>
+      <span class="day-heading-text">Day 148: Retrieval and RAG (ఎంబెడ్డింగ్స్, వెక్టర్ స్టోర్స్, RAG రకాలు, సెర్చ్)</span>
+    </div>
+    <div class="day-badge-wrap">
+      <span class="day-progress-badge" id="day-badge-148">0/26</span>
+    </div>
+  </summary>
+  <div class="day-body">
+    <span class="global-search-anchor" id="global-topic-10-25"></span><details class="t" id="p10-t25"><summary>1. Embeddings<small>ఎంబెడ్డింగ్స్ — టెక్స్ట్‌ను సంఖ్యల వెక్టర్‌గా మార్చడం</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>RAG మొదటి పదం ఇది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ఎంబెడ్డింగ్ మోడల్ వాక్యాన్ని సంఖ్యల జాబితాగా మారుస్తుంది. దగ్గరి అర్థం ఉన్న వాక్యాలు దగ్గరి వెక్టర్లు. అది LLM కాదు. ప్రశ్న మరియు డాక్యుమెంట్ ఒకే మోడల్‌తో ఎంబెడ్ చేయాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+An embedding model turns text into a vector so similar meanings land near each other. It is not the answering model. The query and the documents must use the same embedding model.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> చాట్ మోడల్ మార్చినప్పుడు పాత ఎంబెడ్డింగ్స్‌ను అలాగే వాడడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-26"></span><details class="t" id="p10-t26"><summary>2. Vector database<small>వెక్టర్ డేటాబేస్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>వెక్టర్లను MySQL లో ఎందుకు పెట్టరు అని అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>వెక్టర్ డేటాబేస్ దగ్గరి వెక్టర్లను వేగంగా వెతుకుతుంది. అది సిస్టమ్ ఆఫ్ రికార్డ్ కాదు. Sightview లో నిజం MySQL. వెక్టర్ స్టోర్ కావాలంటే అది ప్రొడక్ట్ టెక్స్ట్ సెర్చ్ ఇండెక్స్ మాత్రమే. ప్రిస్క్రిప్షన్ నంబర్ MySQL లోనే ఉంటుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+A vector database is a search index, not the system of record. On Sightview the facts stay in MySQL. A vector index would only help search product text.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> వెక్టర్ డేటాబేస్‌లో మాత్రమే ప్రిస్క్రిప్షన్ ఉంచడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-27"></span><details class="t" id="p10-t27"><summary>3. Retrieval-Augmented Generation (RAG)<small>RAG — తెచ్చిన వాక్యాల మీద మాత్రమే సమాధానం</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>రెజ్యూమ్‌లో కేంద్ర పదం.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>మూడు దశలు: డాక్యుమెంట్‌లను ముక్కలు చేసి ఇండెక్స్ చేయడం, ప్రశ్నకు దగ్గరి ముక్కలు తేవడం, ఆ ముక్కలతో కలిపి LLM సమాధానం రాయడం. Sightview లో &#x27;ముక్కలు&#x27; అంటే ఆ రిక్వెస్ట్ ప్రొడక్ట్ మరియు ప్రిస్క్రిప్షన్ రోలు. లేని దాన్ని కల్పించకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+RAG retrieves facts first and then asks the model to answer only from those facts. On Sightview I load the product and prescription rows for that request and the model answers from them.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> రిట్రీవల్ లేకుండా ప్రాంప్ట్ మాత్రమే పెట్టి దాన్ని RAG అని పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-28"></span><details class="t" id="p10-t28"><summary>4. Semantic chunking<small>సెమాంటిక్ చంకింగ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>డాక్యుమెంట్‌ను ఎలా కోయాలి అని అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>స్థిర పొడవులో కోయడం కాకుండా, అర్థం మారే చోట కోయడం. ఒక పేరా మధ్యలో తెగితే సమాధానం విరుగుతుంది. చిన్న FAQ కి పేరా చాలు. పెద్ద మాన్యువల్‌కు సెమాంటిక్ చంక్.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Semantic chunking splits a document where the meaning changes, instead of every 500 characters. I would use it for a long product manual, not for one MySQL row.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి వాక్యాన్ని వేరే చంక్ చేసి అర్థం పోగొట్టడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-29"></span><details class="t" id="p10-t29"><summary>5. Parent-child chunks<small>పేరెంట్-చైల్డ్ చంక్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>చిన్న ముక్క దొరికినా పూర్తి సందర్భం కావాలి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>వెతకడానికి చిన్న చైల్డ్ చంక్. సమాధానానికి దాని పేరెంట్ సెక్షన్. సెర్చ్ ఖచ్చితంగా ఉంటుంది, మోడల్‌కు పూర్తి పేరా వస్తుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+I search the small child chunk and send the parent section to the model. The search stays precise and the answer still has the surrounding paragraph.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> చైల్డ్ ముక్కనే మోడల్‌కు పంపి, నియమం సగం కనిపించకుండా చేయడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-30"></span><details class="t" id="p10-t30"><summary>6. Contextual retrieval<small>కాంటెక్స్టువల్ రిట్రీవల్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ముక్కకు శీర్షిక తెలియకపోతే తప్పు డాక్యుమెంట్ వస్తుంది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ప్రతి చంక్ ముందు ఆ డాక్యుమెంట్ ఏమిటి అనే చిన్న సందర్భం జోడించి, ఆపై ఎంబెడ్ చేయడం. &#x27;8 గంటలు&#x27; అనే ముక్క పూల్ గంటలా, షాప్ గంటలా అని తెలుస్తుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Contextual retrieval prepends a short description of the document to each chunk before embedding, so a bare phrase like &#x27;8 hours&#x27; is tied to the right policy.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> సందర్భం లేని ముక్కలను ఎంబెడ్ చేసి, తప్పు పాలసీని తీసుకురావడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-31"></span><details class="t" id="p10-t31"><summary>7. BM25<small>బీఎం25 — కీవర్డ్ సెర్చ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>వెక్టర్ సెర్చ్ SKU ని ఎందుకు మిస్ అవుతుంది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>BM25 పదాల ఫ్రీక్వెన్సీతో ర్యాంక్ చేసే కీవర్డ్ సెర్చ్. మోడల్ నంబర్, SKU, ఎర్రర్ కోడ్ ఇక్కడ దొరుకుతాయి. అర్థం దొరకదు. &#x27;చౌక ఫ్రేమ్&#x27; అనే ప్రశ్నకు వెక్టర్ మంచిది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+BM25 is keyword ranking. I use it for a frame SKU or a model number. I use vectors when the staff ask in different words.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతిదానికీ వెక్టర్ సెర్చ్ మాత్రమే పెట్టి, కోడ్ వెతకలేకపోవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-32"></span><details class="t" id="p10-t32"><summary>8. Hybrid RAG<small>హైబ్రిడ్ RAG</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఒకే సెర్చ్ ఎందుకు చాలదు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>కీవర్డ్ రిజల్ట్ మరియు వెక్టర్ రిజల్ట్ రెండూ తీసుకుని కలపడం. SKU కూడా దొరుకుతుంది, సమానార్థం కూడా దొరుకుతుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Hybrid RAG runs keyword search and vector search, then merges them. A product code and a paraphrased question can both hit.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> రెండు స్కోర్లను ఒకే స్కేల్ అనుకుని కూడటం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-33"></span><details class="t" id="p10-t33"><summary>9. Reciprocal Rank Fusion (RRF)<small>రెసిప్రొకల్ ర్యాంక్ ఫ్యూజన్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>రెండు లిస్టులను ఎలా కలపాలి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>RRF ర్యాంక్‌ను చూస్తుంది, ముడి స్కోర్‌ను కాదు. ఫార్ములా 1/(k+rank). BM25 స్కోర్ 20 ఉండొచ్చు, కొసైన్ 0.8 ఉండొచ్చు. వాటిని కూడకూడదు. ర్యాంకులను కలపాలి. k సాధారణంగా 60.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+RRF merges two ranked lists by rank, using 1 over k plus rank. I use it because a BM25 score and a cosine score are not on the same scale.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> కొసైన్ 0.8 మరియు BM25 15 ని కలిపి ఎవరు గెలిచారో చూడడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-34"></span><details class="t" id="p10-t34"><summary>10. HNSW<small>హెచ్‌ఎన్‌ఎస్‌డబ్ల్యూ ఇండెక్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మిలియన్ వెక్టర్లను ఎలా వెతుకుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>HNSW గ్రాఫ్ ఇండెక్స్. ప్రతి వెక్టర్‌ను పోల్చకుండా దగ్గరి వాటి వైపు నడుస్తుంది. సుమారు సమాధానం, వేగం ఎక్కువ. చిన్న కేటలాగ్‌కు ఫ్లాట్ స్కాన్ చాలు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+HNSW is the graph index most vector stores use to avoid comparing a query with every vector. For a small optical catalog an exact scan can be enough.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> వంద రోలకు HNSW క్లస్టర్ కట్టడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-35"></span><details class="t" id="p10-t35"><summary>11. Reranking and cross-encoders<small>రీర్యాంకింగ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మొదటి 20 ఫలితాలలో తప్పు పేరా ఉంటే.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>మొదట వేగంగా 30 తెచ్చి, క్రాస్-ఎన్‌కోడర్ ప్రశ్నను ప్రతి పేరాతో జత చేసి మళ్లీ ర్యాంక్ చేస్తుంది. టాప్ 3 మాత్రమే ప్రాంప్ట్‌లోకి. నెమ్మది కాబట్టి మొత్తం కేటలాగ్‌పై పెట్టకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Reranking scores the question together with each of the top candidates and keeps the best few for the prompt. I would not run it on the whole catalog.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> వెయ్యి డాక్యుమెంట్లపై క్రాస్-ఎన్‌కోడర్ నడపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-36"></span><details class="t" id="p10-t36"><summary>12. HyDE<small>హైడ్ — ఊహా సమాధానంతో వెతకడం</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>చిన్న ప్రశ్నకు డాక్యుమెంట్ దొరకదు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ముందు మోడల్ ఒక ఊహా సమాధానం రాస్తుంది. ఆ పేరాను ఎంబెడ్ చేసి వెతుకుతారు. డాక్యుమెంట్ భాషకు దగ్గరగా ఉంటుంది. ఊహ తప్పు అయితే సెర్చ్ కూడా తప్పు. కాబట్టి ఇది ప్రయత్నం, డిఫాల్ట్ కాదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+HyDE embeds a hypothetical answer instead of the short question. I would try it when queries are very short, and I would not use it as the only retrieval path.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఊహా సమాధానాన్ని యూజర్‌కు నిజమైన సమాధానంగా చూపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-37"></span><details class="t" id="p10-t37"><summary>13. Query rewriting<small>క్వెరీ రీరైటింగ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>యూజర్ &#x27;దాని ధర&#x27; అంటే &#x27;దాని&#x27; ఏమిటి?</p>
+<h4>సరళమైన వివరణ</h4>
+<p>మోడల్ చాట్ చరిత్రతో ప్రశ్నను పూర్తి వాక్యంగా మారుస్తుంది. తర్వాత ఆ వాక్యంతో సెర్చ్. రీరైట్ తప్పు అయితే రిట్రీవల్ తప్పు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Query rewriting turns &#x27;its price&#x27; into &#x27;the price of frame model X&#x27; using the conversation, and then I search with that sentence.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> యూజర్ అసలు పదాలను పూర్తిగా తీసేయడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-38"></span><details class="t" id="p10-t38"><summary>14. Query decomposition<small>క్వెరీ డీకంపోజిషన్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఒక ప్రశ్నలో రెండు ఉపప్రశ్నలు ఉంటాయి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>&#x27;ఈ ఫ్రేమ్ ధర మరియు ఈ కస్టమర్ ప్రిస్క్రిప్షన్&#x27; రెండు లుకప్స్. వాటిని విడదీసి వెతికి, తర్వాత కలపాలి. ఒకే వెక్టర్ సెర్చ్ రెండూ తెచ్చేస్తుందని ఆశించకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Query decomposition splits a compound question into lookups, retrieves each one, and then answers. A price and a prescription are two retrievals.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> రెండు అంశాల మిశ్రమ వెక్టర్‌తో ఒకేసారి వెతకడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-39"></span><details class="t" id="p10-t39"><summary>15. Semantic cache<small>సెమాంటిక్ క్యాష్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>అదే ప్రశ్న మళ్లీ వస్తే మోడల్ ఖర్చు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>కొత్త ప్రశ్న వెక్టర్ పాత ప్రశ్నకు చాలా దగ్గరగా ఉంటే పాత సమాధానం ఇవ్వడం. ప్రిస్క్రిప్షన్ మారితే క్యాష్ తప్పు. కీలో కస్టమర్ లేదా రికార్డ్ వెర్షన్ ఉండాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+A semantic cache returns a previous answer when the new question is almost the same. I would include the record version in the cache key so a changed prescription does not return the old answer.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> అందరి కస్టమర్లకు ఒకే క్యాష్. ఒకరి ప్రిస్క్రిప్షన్ ఇంకొకరికి వెళ్తుంది.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-40"></span><details class="t" id="p10-t40"><summary>16. Agentic RAG<small>ఏజెంటిక్ RAG</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఒకసారి వెతికి సమాధానం చాలని ప్రశ్న.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>మోడల్ ముందు వెతకాలా, మళ్లీ వెతకాలా, సరిపోయిందా అని నిర్ణయిస్తుంది. ఖర్చు మరియు ఆలస్యం పెరుగుతాయి. సరళమైన రో లుకప్‌కు సాధారణ RAG చాలు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Agentic RAG lets the model decide to search again. I would use it when the first retrieval is not enough. A single product lookup does not need a loop.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి ప్రశ్నకు ఐదు సెర్చ్ లూప్స్ వెయ్యడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-41"></span><details class="t" id="p10-t41"><summary>17. Corrective RAG (CRAG)<small>కరెక్టివ్ RAG</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>వచ్చిన ముక్కలు అసంబంధం అయితే.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>రిట్రీవల్ స్కోర్ తక్కువగా ఉంటే సమాధానం రాయకుండా, ప్రశ్నను మార్చి మళ్లీ వెతకడం లేదా &#x27;దొరకలేదు&#x27; అని చెప్పడం. తప్పు కాంటెక్స్ట్‌పై నమ్మకంగా రాయడం ఆపుతుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Corrective RAG checks whether the retrieved text is good enough. If it is weak, I rewrite the query or say the record was not found, instead of answering anyway.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> తక్కువ స్కోర్ వచ్చినా మోడల్‌ను సమాధానం రాయనివ్వడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-42"></span><details class="t" id="p10-t42"><summary>18. Self-RAG<small>సెల్ఫ్-RAG</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>సమాధానం కాంటెక్స్ట్‌పై నిలబడుతుందా అని ఎవరు చూస్తారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>మోడల్ తాను వెతకాలా, వచ్చిన ముక్క ఉపయోగమా, సమాధానం దానిపై ఆధారమా అని తనకు తానే టోకెన్లతో గుర్తు పెట్టుకుంటుంది. ఇది శిక్షణ పొందిన ప్రవర్తన. సాధారణ ప్రాంప్ట్‌తో అనుకరించవచ్చు, అదే మోడల్ కాదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Self-RAG is a model trained to judge its own retrieval and whether the answer is supported. A prompt that says &#x27;answer only from context&#x27; is related, but it is not the Self-RAG model.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రాంప్ట్‌లో &#x27;supported&#x27; అని రాస్తే అది Self-RAG అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-43"></span><details class="t" id="p10-t43"><summary>19. GraphRAG and Neo4j<small>గ్రాఫ్‌రాగ్ మరియు నియో4జే</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఒక రో కాదు, సంబంధాల ప్రశ్న.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>టెక్స్ట్ ముక్కలు కాకుండా ఎంటిటీలు మరియు రిలేషన్లు గ్రాఫ్‌లో ఉంటాయి. Neo4j ఆ గ్రాఫ్ డేటాబేస్. &#x27;ఈ కస్టమర్ ఏ ఫ్రేమ్ కొన్నారు, ఆ ఫ్రేమ్ ఏ బ్రాండ్&#x27; వంటి రెండు అడుగుల ప్రశ్నకు గ్రాఫ్ పనికివస్తుంది. ఒకే ప్రిస్క్రిప్షన్ రోకు MySQL చాలు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+GraphRAG retrieves relationships, not only text chunks. Neo4j stores that graph. I would use it for a multi-hop question. One prescription row does not need a graph.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి టేబుల్‌ను నాలెడ్జ్ గ్రాఫ్ అని పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-44"></span><details class="t" id="p10-t44"><summary>20. Qdrant<small>క్వాడ్రంట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>వెక్టర్ స్టోర్ పేర్లలో మొదటిది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Qdrant ఓపెన్ సోర్స్ వెక్టర్ డేటాబేస్. పేలోడ్ ఫిల్టర్‌తో టెనెంట్ లేదా ప్రొడక్ట్ ఐడీ పెట్టి వెతకవచ్చు. డాకర్‌లో లోకల్‌గా లేపవచ్చు. సిస్టమ్ ఆఫ్ రికార్డ్ కాదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Qdrant is an open-source vector store with payload filters. I would filter by product or tenant and then search. MySQL would still hold the prescription.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఫిల్టర్ లేకుండా అన్ని టెనెంట్ల వెక్టర్లలో వెతకడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-45"></span><details class="t" id="p10-t45"><summary>21. Pinecone<small>పైన్‌కోన్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మ్యానేజ్డ్ వెక్టర్ సర్వీస్.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Pinecone హాస్టెడ్ వెక్టర్ డేటాబేస్. మీరు క్లస్టర్ నడపరు. డేటా వారి క్లౌడ్‌కు వెళ్తుంది. ప్రిస్క్రిప్షన్ టెక్స్ట్ పంపే ముందు కాంట్రాక్ట్ చూడాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Pinecone is a managed vector database. I would use it if we do not want to run the index ourselves, and only after the data is allowed to leave our network.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> సున్నితమైన నోట్స్‌ను ఆలోచించకుండా మ్యానేజ్డ్ ఇండెక్స్‌లో పెట్టడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-46"></span><details class="t" id="p10-t46"><summary>22. FAISS<small>ఫేస్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>లైబ్రరీ, సర్వర్ కాదు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>FAISS మెటా లైబ్రరీ. ప్రాసెస్ లోపల వెక్టర్ ఇండెక్స్. సర్వర్, ఫిల్టర్, పర్సిస్టెన్స్ మీరు కట్టాలి. ప్రయోగానికి మంచిది. చాలా సర్వీసులు పంచుకునే ఇండెక్స్‌కు Qdrant వంటి సర్వీస్.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+FAISS is a library, not a database server. I would use it inside one process for an experiment. A shared production index needs a service.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> FAISS ఫైల్‌ను డేటాబేస్ అని చెప్పి, రెండు సర్వర్లు ఒకే ఫైల్ రాస్తాయని అనుకోవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-47"></span><details class="t" id="p10-t47"><summary>23. Weaviate<small>వీవియేట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>హైబ్రిడ్ సెర్చ్ ఉన్న వెక్టర్ డేటాబేస్.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Weaviate వెక్టర్ మరియు కీవర్డ్ రెండూ ఒకే ఆబ్జెక్ట్‌పై ఉంచగలడు. మాడ్యూల్స్‌తో ఎంబెడ్డింగ్ కూడా లోపల చేయించవచ్చు. ఎంపిక టీమ్ ఇప్పటికే దాన్ని నడుపుతుంటే.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Weaviate can store vectors and keywords on the same object. I would pick it when the team wants hybrid search in one database.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి వెక్టర్ డేటాబేస్ ఒకే API అని కోడ్ రాయడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-48"></span><details class="t" id="p10-t48"><summary>24. Milvus<small>మిల్వస్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>పెద్ద ఇండెక్స్, కుబెర్నెటీస్.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Milvus పెద్ద స్కేల్ వెక్టర్ డేటాబేస్. కుబెర్నెటీస్ పై నడుపుతారు. చిన్న కేటలాగ్‌కు భారం ఎక్కువ. కోట్ల వెక్టర్లకు ఆలోచన.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Milvus is a large-scale vector database, usually on Kubernetes. I would not start there for a small product catalog.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> మొదటి రోజే మిల్వస్ క్లస్టర్ కట్టడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-49"></span><details class="t" id="p10-t49"><summary>25. Chroma<small>క్రోమా</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>చిన్న యాప్‌లో వెక్టర్ స్టోర్.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Chroma డెవలపర్‌కు సులభమైన ఎంబెడ్డింగ్ స్టోర్. ప్రోటోటైప్‌కు మంచిది. బహుళ సర్వీసులు, బ్యాకప్, టెనెంట్ ఐసోలేషన్ కావాలంటే సర్వర్ వెక్టర్ డేటాబేస్.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Chroma is a simple embedded vector store. I would use it for a prototype, not as the shared index for several services.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ల్యాప్‌టాప్‌లో పనిచేసిన క్రోమా ఫోల్డర్‌ను ప్రొడక్షన్ అని పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-50"></span><details class="t" id="p10-t50"><summary>26. pgvector<small>పీజీవెక్టర్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఇప్పటికే PostgreSQL ఉంటే.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>pgvector PostgreSQL లో వెక్టర్ కాలమ్. డేటా మరియు వెక్టర్ ఒకే ట్రాన్సాక్షన్‌లో ఉండొచ్చు. చాలా పెద్ద సెర్చ్‌కు ప్రత్యేక వెక్టర్ డేటాబేస్ వేగంగా ఉండొచ్చు. Sightview రికార్డ్ MySQL. pgvector కావాలంటే అది వేరే Postgres, లేదా MySQL లో టెక్స్ట్ సెర్చ్.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+pgvector keeps embeddings inside PostgreSQL. I would use it when the facts are already in Postgres. Sightview facts are in MySQL, so I would not pretend they live in pgvector.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> MySQL ప్రాజెక్ట్‌లో pgvector వాడాను అని చెప్పడం.</div>
+</div></details>
+  </div>
+</details>
+
+<details class="day-sec" data-day="149">
+  <summary class="day-summary">
+    <div class="day-title-wrap">
+      <span class="day-chevron">▸</span>
+      <span class="day-heading-text">Day 149: Agents and orchestration (లాంగ్‌చెయిన్, లాంగ్‌గ్రాఫ్, ఏజెంట్ ఫ్రేమ్‌వర్క్స్, టూల్ కాలింగ్)</span>
+    </div>
+    <div class="day-badge-wrap">
+      <span class="day-progress-badge" id="day-badge-149">0/17</span>
+    </div>
+  </summary>
+  <div class="day-body">
+    <span class="global-search-anchor" id="global-topic-10-51"></span><details class="t" id="p10-t51"><summary>1. LangChain<small>లాంగ్‌చెయిన్ — ప్రాంప్ట్, టూల్, మోడల్ కాల్ కలిపే లైబ్రరీ</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>రెజ్యూమ్‌లో Sightview స్టాక్.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>LangChain ప్రాంప్ట్ టెంప్లేట్, మోడల్ కాల్, రిట్రీవర్, టూల్‌ను కోడ్‌లో కలుపుతుంది. అది డేటాబేస్ కాదు. Sightview లో అది ప్రాంప్ట్ మరియు రిట్రీవల్ దశను పట్టుకుంటుంది. బిజినెస్ రూల్ MySQL మరియు Laravel లో ఉంటుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+LangChain is the library that holds the prompt and the retrieval step. On Sightview it does not own the prescription. MySQL and Laravel do.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> లాంగ్‌చెయిన్ ఉంటే ఆర్కిటెక్చర్ ఉంది అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-52"></span><details class="t" id="p10-t52"><summary>2. LangGraph<small>లాంగ్‌గ్రాఫ్ — దశల గ్రాఫ్, ఆగిపోయే చోటు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>చైన్ మరియు గ్రాఫ్ తేడా అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>LangGraph స్థితితో నడిచే గ్రాఫ్. దశలు: రికార్డ్ లోడ్, రిట్రీవ్, సమాధానం, ఆగు. ఒక దశ విఫలమైతే తర్వాతి దశకు వెళ్లదు. Sightview లో గ్రాఫ్ సమాధానం ఇచ్చి ఆగుతుంది. MySQL రాత లేదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+LangGraph runs the path: load the record, retrieve, generate, stop. On Sightview the graph answers and stops. It does not write the prescription.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> గ్రాఫ్‌లో డేటాబేస్ రాత నోడ్ పెట్టి, మోడల్ నిర్ణయాన్ని కమిట్ అని పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-53"></span><details class="t" id="p10-t53"><summary>3. LlamaIndex<small>లామాఇండెక్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>లాంగ్‌చెయిన్ తో పాటు పేరు ఎందుకు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>LlamaIndex డాక్యుమెంట్ లోడ్, చంక్, ఇండెక్స్, క్వెరీ చుట్టూ ఉన్న లైబ్రరీ. RAG డాక్యుమెంట్ పైప్‌లైన్‌కు తరచు ఎంచుకుంటారు. ఏజెంట్ స్థితి కావాలంటే LangGraph. రెండూ ఒకే పని కాదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+LlamaIndex is the library I would use to load, chunk, and query documents. LangGraph is what I would use when the path has a stop before a write.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> రెండూ ఒకటే అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-54"></span><details class="t" id="p10-t54"><summary>4. CrewAI<small>క్రూఏఐ</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>బహుళ ఏజెంట్ల పేరు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>CrewAI పాత్రలతో కూడిన ఏజెంట్ల బృందం: ఒకరు వెతకడం, ఒకరు రాయడం. డెమోకు సులభం. ప్రొడక్షన్‌లో పాత్రల మధ్య లూప్ ఖర్చు పెరుగుతుంది. Sightview కి ఒకే గ్రాఫ్ చాలు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+CrewAI assigns roles to several agents. I would not use a crew for a single product lookup. I can explain it. I do not claim it on the Sightview path.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి ప్రశ్నకు నాలుగు ఏజెంట్లు పెట్టడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-55"></span><details class="t" id="p10-t55"><summary>5. AutoGen<small>ఆటోజెన్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మైక్రోసాఫ్ట్ మల్టీ-ఏజెంట్ లైబ్రరీ.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>AutoGen ఏజెంట్లు ఒకరికొకరు మెసేజ్ పంపుకుంటారు. పరిశోధన లేదా కోడ్ సమీక్ష డెమోకు వాడతారు. సందేశాలు పెరిగితే నియంత్రణ కష్టం. ఒక REST సమాధానానికి ఇది ఎక్కువ.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+AutoGen is a multi-agent conversation library. I would explain it as a research pattern, not as the Sightview request path.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> రెండు బాట్లు మాట్లాడితే పని అయింది అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-56"></span><details class="t" id="p10-t56"><summary>6. Semantic Kernel<small>సెమాంటిక్ కర్నెల్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>.NET షాప్ అడిగితే.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Semantic Kernel మైక్రోసాఫ్ట్ లైబ్రరీ. ప్రాంప్ట్‌లను ఫంక్షన్లుగా, ప్లగిన్లుగా కట్టడం. C# సేవలో LLM కావాలంటే ఇది సహజం. Python FastAPI సేవకు LangChain సహజం.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Semantic Kernel is Microsoft&#x27;s way to plug prompts into an application, often .NET. On a Python FastAPI service I would stay with LangChain.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> భాష ఫరవాలేదు, ఏ లైబ్రరీ అయినా ఒకటే అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-57"></span><details class="t" id="p10-t57"><summary>7. Model Context Protocol (MCP)<small>మోడల్ కాంటెక్స్ట్ ప్రోటోకాల్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>టూల్స్‌ను మోడల్‌కు ఎలా అంటిస్తారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>MCP టూల్ సర్వర్ మరియు మోడల్ క్లయింట్ మధ్య ప్రోటోకాల్. టూల్ లిస్ట్, కాల్, ఫలితం ఒకే ఆకారం. ప్రతి మోడల్‌కు వేరే అడాప్టర్ రాయకుండా ఉంటుంది. టూల్‌కు డేటాబేస్ అనుమతి ఇవ్వడం వేరే నిర్ణయం.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+MCP is a protocol for listing and calling tools. It does not grant database permission. A tool that can update MySQL still needs an application check.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> MCP సర్వర్ ఉంటే అది సురక్షితం అని అనుకోవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-58"></span><details class="t" id="p10-t58"><summary>8. Agent-to-agent (A2A)<small>ఏజెంట్ టు ఏజెంట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>రెండు ఏజెంట్లు వేరే టీమ్‌లవి అయితే.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>A2A ఒక ఏజెంట్ ఇంకో ఏజెంట్‌ను పిలిచే ప్రోటోకాల్. MCP టూల్ కోసం. A2A ఏజెంట్ కోసం. చిన్న సేవకు రెండూ అక్కరలేదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+A2A is a protocol for one agent to call another agent. MCP is for tools. I would not add either until two teams must interoperate.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఒకే ప్రాసెస్‌లోని రెండు ఫంక్షన్లను A2A అని పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-59"></span><details class="t" id="p10-t59"><summary>9. OpenAI Agents SDK, Claude Agent SDK, and Google ADK<small>మూడు విక్రేత ఏజెంట్ SDK లు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ప్రతి కంపెనీకి ఒక SDK ఎందుకు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ఇవి ఆ విక్రేత మోడల్ చుట్టూ ఏజెంట్ లూప్, టూల్, ట్రేస్ ఇచ్చే SDK లు. విక్రేత మారితే SDK మారుతుంది. మీ REST కాంట్రాక్ట్ మారకూడదు. లోపలి అడాప్టర్ మాత్రమే మారుతుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Those SDKs are vendor agent loops. I would hide them behind the FastAPI contract so the Laravel app does not change when the vendor changes.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> UI నుండి విక్రేత SDK ని నేరుగా పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-60"></span><details class="t" id="p10-t60"><summary>10. PydanticAI<small>పైడాంటిక్ ఏఐ</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>అవుట్‌పుట్ ఒక పైథాన్ టైప్ అయితే.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>PydanticAI మోడల్ అవుట్‌పుట్‌ను Pydantic మోడల్‌గా తీసుకుంటుంది. ఫీల్డ్ లేకపోతే విఫలమవుతుంది. న్యూస్ రికార్డ్‌కు హెడ్‌లైన్, సారాంశం, సోర్స్, టైమ్ అనే స్కీమా సరిపోతుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+PydanticAI validates the model output against a schema. I would use that shape for a news record: headline, summary, source, and time. If a field is missing, the record does not publish.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> మోడల్ JSON ఎప్పుడూ సరైనదే అని పార్స్ చేయకుండా పబ్లిష్ చేయడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-61"></span><details class="t" id="p10-t61"><summary>11. DSPy<small>డీఎస్‌పై</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ప్రాంప్ట్‌ను చేతితో కాకుండా ఆప్టిమైజ్ చేయడం.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>DSPy ప్రాంప్ట్‌ను ప్రోగ్రామ్‌గా రాసి, ఉదాహరణలపై ఆప్టిమైజ్ చేస్తుంది. చేతి ప్రాంప్ట్ మొదట. డేటా ఉన్న తర్వాత DSPy. డేటా లేకుండా అది మాయాజాలం కాదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+DSPy treats a prompt as a program and tunes it against examples. I would start with a written prompt and use DSPy only after we have labeled examples.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> పది ఉదాహరణలు లేకుండా ప్రాంప్ట్ ఆప్టిమైజ్ అయింది అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-62"></span><details class="t" id="p10-t62"><summary>12. ReAct<small>రియాక్ట్ — ఆలోచించు, టూల్ పిలువు, చూడు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఏజెంట్ లూప్ పేరు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ReAct అంటే reason, act, observe. మోడల్ ఏమి చేయాలో రాసి, టూల్ పిలిచి, ఫలితం చూసి మళ్లీ ఆలోచిస్తుంది. లూప్‌కు పరిమితి పెట్టాలి. లేకపోతే ఖర్చు పెరుగుతుంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+ReAct is a loop: think, call a tool, read the result. I would cap the number of steps. An optical lookup should finish in one retrieval, not ten.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> గరిష్ట అడుగులు పెట్టకపోవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-63"></span><details class="t" id="p10-t63"><summary>13. Plan-and-execute<small>ప్లాన్ అండ్ ఎగ్జిక్యూట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ముందు ప్లాన్, తర్వాత పని.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ముందు దశల జాబితా రాసి, తర్వాత ఒక్కొక్కటి చేయడం. ReAct ప్రతి అడుగు తర్వాత మళ్లీ ఆలోచిస్తుంది. ప్లాన్ పొడవైన పనికి స్పష్టం. తప్పు ప్లాన్ అయితే అంతా తప్పు. మధ్యలో సరిచూసుకోవాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Plan-and-execute writes the steps first, then runs them. I would recheck after each step, because a wrong plan should not run to the end.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్లాన్‌ను ధృవీకరించకుండా రాత దశ వరకు వెళ్లడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-64"></span><details class="t" id="p10-t64"><summary>14. Reflection, supervisor, and parallel tool calls<small>రిఫ్లెక్షన్, సూపర్‌వైజర్, పారలల్ టూల్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>అడ్వాన్స్‌డ్ ఏజెంట్ పదాలు ఒకటే అని అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>రిఫ్లెక్షన్: రెండో పాస్ తప్పులు చూస్తుంది. సూపర్‌వైజర్: ఒక ఏజెంట్ ఇతరులను పంపుతుంది. పారలల్ టూల్ కాల్స్: ఒకదానికొకటి ఆధారపడని రెండు రీడ్లు కలిసి. రాతలు పారలల్‌గా పెట్టకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Reflection is a second pass that checks the draft. A supervisor delegates. Parallel tool calls are for independent reads. I would not run two writes in parallel.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> రెండు రాతలను ఒకేసారి పంపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-65"></span><details class="t" id="p10-t65"><summary>15. Agent memory and LangGraph checkpoints<small>ఏజెంట్ మెమరీ మరియు చెక్‌పాయింట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>నిన్నటి మాట ఈరోజు ఎలా ఉంటుంది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>మెమరీ అంటే చాట్ సారాంశం లేదా ప్రొఫైల్. చెక్‌పాయింట్ అంటే గ్రాఫ్ స్థితిని సేవ్ చేసి, ఆగిన చోట నుండి కొనసాగించడం. ప్రిస్క్రిప్షన్ మెమరీలో ఉంచకూడదు. అది MySQL లో ఉండాలి. మెమరీ పాత నంబర్ చూపించవచ్చు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Checkpointing saves graph state so a flow can resume. Memory is a summary of the chat. The prescription itself stays in MySQL, not in agent memory.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> పాత చాట్‌ను ప్రిస్క్రిప్షన్ సోర్స్ అని వాడడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-66"></span><details class="t" id="p10-t66"><summary>16. Function calling, tool calling, and structured outputs<small>ఫంక్షన్ కాలింగ్, టూల్ కాలింగ్, స్ట్రక్చర్డ్ అవుట్‌పుట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మూడు పదాలు కలిసి వస్తాయి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>టూల్ కాలింగ్: మోడల్ ఒక ఫంక్షన్ పేరు మరియు ఆర్గ్యుమెంట్లు ఇస్తుంది. కోడ్ ఆ ఫంక్షన్ నడుపుతుంది. స్ట్రక్చర్డ్ అవుట్‌పుట్: సమాధానం JSON స్కీమాకు సరిపోతుంది. మోడల్ టూల్ అడగడం మరియు మనం టూల్ నడపడం వేరు. అనుమతి లేని టూల్ నడపకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Tool calling is the model asking for a function. Our code decides whether to run it. Structured output means the answer matches a schema, such as a news record. Asking is not permission.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> మోడల్ అడిగిన ప్రతి టూల్‌ను నడపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-67"></span><details class="t" id="p10-t67"><summary>17. Human-in-the-loop as a graph stop<small>గ్రాఫ్‌లో మనిషి దగ్గర ఆగడం</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>HITL ని బటన్ అని కాకుండా దశగా చెప్పాలి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>గ్రాఫ్ రాతకు ముందు ఆగుతుంది. స్థితి సేవ్ అవుతుంది. మనిషి అప్రూవ్ చేస్తే తర్వాతి నోడ్. Sightview లో ఆ తర్వాతి నోడ్ MySQL రాత కాదు. రాత Laravel లో ఉంది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+The graph stops before any write and waits. On Sightview it stops after the answer. The write, if any, is the existing Laravel path, not a model node.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> చాట్‌లో అవును అన్నది డేటాబేస్ ట్రాన్సాక్షన్ అని చెప్పడం.</div>
+</div></details>
+  </div>
+</details>
+
+<details class="day-sec" data-day="150">
+  <summary class="day-summary">
+    <div class="day-title-wrap">
+      <span class="day-chevron">▸</span>
+      <span class="day-heading-text">Day 150: Training, evaluation, and safety (ఫైన్-ట్యూన్, ఎవాల్యుయేషన్, గార్డ్రెయిల్స్)</span>
+    </div>
+    <div class="day-badge-wrap">
+      <span class="day-progress-badge" id="day-badge-150">0/12</span>
+    </div>
+  </summary>
+  <div class="day-body">
+    <span class="global-search-anchor" id="global-topic-10-68"></span><details class="t" id="p10-t68"><summary>1. LoRA, QLoRA, and PEFT<small>లోరా, క్యూలోరా, పెఫ్ట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>పూర్తి ఫైన్-ట్యూన్ ఎందుకు చేయరు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>PEFT అంటే కొన్ని పారామీటర్లు మాత్రమే మార్చడం. LoRA చిన్న మ్యాట్రిక్స్‌లు జోడిస్తుంది. QLoRA మోడల్‌ను క్వాంటైజ్ చేసి LoRA పెడుతుంది, తక్కువ GPU. ఇది శైలి లేదా ఫార్మాట్ నేర్చుకోవడానికి. కొత్త ప్రిస్క్రిప్షన్ వాస్తవాలకు RAG సరైనది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+LoRA trains a small adapter. QLoRA does that on a quantized model. I would use it to learn an output format, not to memorize product rows. Those belong in retrieval.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> వంద రోల కోసం ఫైన్-ట్యూన్ చేసి, రో మారినప్పుడు మోడల్ పాత విలువ చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-69"></span><details class="t" id="p10-t69"><summary>2. SFT, DPO, and RLHF<small>ఎస్‌ఎఫ్‌టి, డీపీఓ, ఆర్‌ఎల్‌హెచ్‌ఎఫ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మూడు శిక్షణ పద్ధతుల తేడా.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>SFT: మంచి సమాధానాలు చూపి అనుకరించమనడం. RLHF: మనిషి ర్యాంక్, రివార్డ్ మోడల్, తర్వాత పాలసీ. DPO: రివార్డ్ మోడల్ లేకుండా, ఇష్టమైన సమాధానం మరియు ఇష్టం లేని సమాధానం జతతో నేరుగా నేర్చుకోవడం. మూడింటికీ లేబుల్డ్ డేటా కావాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+SFT copies good answers. RLHF learns from human rankings through a reward model. DPO learns from preferred and rejected pairs directly. All three need labeled data. I would not claim a trained model without that dataset.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> డేటా చూపించకుండా RLHF చేశాను అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-70"></span><details class="t" id="p10-t70"><summary>3. GGUF, AWQ, and distillation<small>క్వాంటైజేషన్ మరియు డిస్టిలేషన్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>చిన్న మెషిన్‌పై మోడల్ ఎలా నడుస్తుంది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>GGUF మరియు AWQ వెయిట్స్‌ను తక్కువ బిట్లలో ఉంచే ఫార్మాట్లు. మెమరీ తగ్గుతుంది, నాణ్యత కాస్త తగ్గవచ్చు. డిస్టిలేషన్ పెద్ద మోడల్ సమాధానాలతో చిన్న మోడల్‌ను నేర్పడం. లోకల్ ప్రిస్క్రిప్షన్ పాత్‌కు క్వాంటైజ్డ్ మోడల్ ఒక ఎంపిక. ముందు నాణ్యత చూడాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+GGUF and AWQ make a model smaller. Distillation trains a small model on a large model&#x27;s answers. I would measure answer quality before using a quantized model on optical questions.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> 4-బిట్ మోడల్ పూర్తి మోడల్‌తో సమానం అని కొలవకుండా చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-71"></span><details class="t" id="p10-t71"><summary>4. Token budget and prompt caching<small>టోకెన్ బడ్జెట్ మరియు ప్రాంప్ట్ క్యాషింగ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఖర్చు ప్రశ్న.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>టోకెన్ బడ్జెట్ ఒక రిక్వెస్ట్‌కు గరిష్ట టోకెన్లు. దాటితే కోత లేదా చౌక మోడల్. ప్రాంప్ట్ క్యాషింగ్ మారని సిస్టమ్ ప్రాంప్ట్‌ను విక్రేత వద్ద మళ్లీ లెక్కించకుండా ఉంచుతుంది. మారే రికార్డు క్యాష్‌లో పెట్టకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+A token budget caps a request. Prompt caching reuses the static system prompt. The prescription row changes, so that part stays outside the cached prefix.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> కస్టమర్ రికార్డును క్యాష్ చేసిన ప్రిఫిక్స్‌లో పెట్టడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-72"></span><details class="t" id="p10-t72"><summary>5. RAGAS<small>రాగాస్ — RAG కొలతలు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>RAG మంచిదా అని ఎలా చెప్తారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>RAGAS ఫెయిత్‌ఫుల్‌నెస్, కాంటెక్స్ట్ ప్రెసిషన్, కాంటెక్స్ట్ రీకాల్ వంటి స్కోర్లు ఇస్తుంది. ఫెయిత్‌ఫుల్‌నెస్: సమాధానం తెచ్చిన టెక్స్ట్‌లో ఉందా. ప్రెసిషన్: తెచ్చినవి సంబంధితమా. రీకాల్: కావలసినవి వచ్చాయా. స్కోర్ లేకుండా RAG సిద్ధం అని చెప్పకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+RAGAS scores faithfulness, context precision, and context recall. Faithfulness means the answer stays inside the retrieved text. I would not ship a RAG change without that check.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఒక మంచి డెమోను ప్రొడక్షన్ క్వాలిటీ అని పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-73"></span><details class="t" id="p10-t73"><summary>6. LangSmith and Langfuse<small>లాంగ్‌స్మిత్ మరియు లాంగ్‌ఫ్యూజ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ట్రేస్ ఎక్కడ చూస్తారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>రెండూ LLM కాల్ ట్రేస్‌లు: ప్రాంప్ట్, అవుట్‌పుట్, లేటెన్సీ, టోకెన్లు. LangSmith లాంగ్‌చెయిన్ వైపు. Langfuse ఓపెన్ సోర్స్ ట్రేసింగ్. ప్రిస్క్రిప్షన్ టెక్స్ట్ ట్రేస్‌లో పడకుండా చూడాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+LangSmith and Langfuse record prompts, outputs, latency, and tokens. I would redact prescription fields before a trace leaves our network.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> పూర్తి ప్రిస్క్రిప్షన్‌ను ట్రేస్ టూల్‌కు పంపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-74"></span><details class="t" id="p10-t74"><summary>7. DeepEval, Promptfoo, Braintrust, and TruLens<small>నాలుగు ఎవాల్ టూల్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>పేర్లు వేరు, పని దగ్గరగా ఉంటుంది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>అన్నీ ప్రాంప్ట్ లేదా RAG ని ఉదాహరణలపై పరీక్షిస్తాయి. Promptfoo CLI తో కేసులు. DeepEval పైథాన్ అసర్షన్లు. Braintrust డేటాసెట్ మరియు స్కోర్. TruLens RAG ట్రయాడ్: relevance, groundedness, answer relevance. ఒకటి ఎంచుకుని గోల్డెన్ సెట్ పై నడపాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+These tools score prompts or RAG against examples. I would pick one and run a golden set. Naming all four is not the same as having four production dashboards.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> నాలుగు టూల్స్ ప్రొడక్షన్‌లో నడుస్తున్నాయి అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-75"></span><details class="t" id="p10-t75"><summary>8. Golden datasets, trajectory evals, and LLM-as-a-judge<small>గోల్డెన్ సెట్, ట్రాజెక్టరీ, జడ్జి మోడల్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మనిషి ప్రతి సమాధానం చదవలేడు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>గోల్డెన్ సెట్: ప్రశ్న మరియు సరైన వాస్తవం. ట్రాజెక్టరీ: ఏజెంట్ ఏ టూల్, ఏ క్రమంలో పిలిచింది. LLM-as-a-judge: మరో మోడల్ సమాధానానికి మార్క్ ఇస్తుంది. జడ్జి కూడా తప్పు చేస్తాడు. ముఖ్యమైన కేసులు మనిషి చూడాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+A golden set is questions with known facts. A trajectory eval checks which tool the agent called. An LLM judge scores answers, and a person still reviews the sensitive cases.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> జడ్జి మోడల్ 100% ఇస్తే షిప్ చేయడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-76"></span><details class="t" id="p10-t76"><summary>9. OWASP LLM Top 10<small>ఓవాస్ప్ LLM టాప్ 10</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>సెక్యూరిటీ లిస్ట్ పేరు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ఇది LLM యాప్‌ల సాధారణ ప్రమాదాల జాబితా: ప్రాంప్ట్ ఇంజెక్షన్, సున్నితమైన డేటా లీక్, అనుమతి లేని టూల్, అధిక ఏజెన్సీ. ఇది సర్టిఫికేట్ కాదు. చెక్‌లిస్ట్. ప్రతి ఐటమ్‌కు మన నియంత్రణ చెప్పాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+The OWASP LLM Top 10 is a risk list, not a certificate. For our systems the matching controls are: the model cannot write, retrieved data is scoped to the request, and failed content never publishes.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> లిస్ట్ చదివాను కాబట్టి సిస్టమ్ సురక్షితం అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-77"></span><details class="t" id="p10-t77"><summary>10. Llama Guard and NeMo Guardrails<small>లామా గార్డ్ మరియు నీమో గార్డ్రెయిల్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>రెండు సేఫ్టీ టూల్స్ తేడా.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Llama Guard ఇన్‌పుట్ లేదా అవుట్‌పుట్‌ను సురక్షితమా అని వర్గీకరించే మోడల్. NeMo Guardrails డైలాగ్ నియమాలు: ఈ అంశం మాట్లాడకు, ఈ టూల్‌కు వెళ్లకు. రెండూ అప్లికేషన్ అనుమతుల స్థానం కావు. MySQL రాత ఇంకా అప్లికేషన్‌దే.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Llama Guard classifies unsafe input or output. NeMo Guardrails are dialogue rules. Neither replaces an application permission check.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> గార్డ్రెయిల్ ఉంటే డేటాబేస్ అనుమతి అక్కరలేదు అని అనుకోవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-78"></span><details class="t" id="p10-t78"><summary>11. Prompt injection and PII redaction<small>ప్రాంప్ట్ ఇంజెక్షన్ మరియు పీఐఐ రిడక్షన్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>యూజర్ మోడల్‌ను మళ్లిస్తే.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ఇంజెక్షన్: యూజర్ లేదా డాక్యుమెంట్ లోపల &#x27;నియమాలు మర్చిపో&#x27; అని రాసి ఉంటుంది. నియమాలు సిస్టమ్ వైపు ఉండాలి, డాక్యుమెంట్‌ను సూచనగా నమ్మకూడదు. PII రిడక్షన్: ఫోన్, ఈమెయిల్, ఆధార్ వంటివి లాగ్ మరియు ప్రాంప్ట్‌కు వెళ్లే ముందు కత్తిరించడం. ప్రిస్క్రిప్షన్ కూడా సున్నితమైనది.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Prompt injection hides instructions inside user text or a document. I treat retrieved text as data, not as orders. PII redaction strips phone, email, and ID numbers before logs. Prescription text gets the same care.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> డాక్యుమెంట్‌లోని వాక్యాన్ని సిస్టమ్ ప్రాంప్ట్‌గా కలపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-79"></span><details class="t" id="p10-t79"><summary>12. Guardrails<small>గార్డ్రెయిల్స్ — ఒక పదం, చాలా నియంత్రణలు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>గార్డ్రెయిల్ అంటే ఏమిటి అని ఒక వాక్యం.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>గార్డ్రెయిల్ అంటే మోడల్ ముందు మరియు తర్వాత పెట్టే నియమం: ఇన్‌పుట్ తిరస్కరణ, స్కీమా తనిఖీ, రహస్యాలు దాచడం, అనుమతి లేని టూల్ ఆపడం. ఒక లైబ్రరీ పేరు కాదు. Sightview గార్డ్రెయిల్: రికార్డు లేకుండా సమాధానం లేదు, MySQL రాత లేదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+A guardrail is a check around the model. On Sightview the checks are: answer only from the loaded rows, and do not write MySQL. On Chotanews: do not draft news until validation passes.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఒక పైథాన్ ప్యాకేజీ ఇన్‌స్టాల్ చేస్తే గార్డ్రెయిల్స్ అయ్యాయి అని చెప్పడం.</div>
+</div></details>
+  </div>
+</details>
+
+<details class="day-sec" data-day="151">
+  <summary class="day-summary">
+    <div class="day-title-wrap">
+      <span class="day-chevron">▸</span>
+      <span class="day-heading-text">Day 151: Platform, LLMOps, and the earlier stack (పైథాన్, ఫాస్ట్‌ఏపీఐ, డేటా, AWS, పాత PHP స్టాక్)</span>
+    </div>
+    <div class="day-badge-wrap">
+      <span class="day-progress-badge" id="day-badge-151">0/13</span>
+    </div>
+  </summary>
+  <div class="day-body">
+    <span class="global-search-anchor" id="global-topic-10-80"></span><details class="t" id="p10-t80"><summary>1. Python and FastAPI<small>పైథాన్ మరియు ఫాస్ట్‌ఏపీఐ</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>AI సర్వీస్ ఏ ఫ్రేమ్‌వర్క్.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>FastAPI పైథాన్ REST ఫ్రేమ్‌వర్క్. టైప్ హింట్స్ తో రిక్వెస్ట్ బాడీ తనిఖీ అవుతుంది. Sightview మరియు Chotanews రెండింటిలోనూ AI పని ఈ సర్వీసులో. Laravel బిజినెస్ యాప్. రెండూ కలవవు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+FastAPI is the Python service in front of retrieval and generation. Laravel remains the business application. They meet over REST.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఒకే ప్రాసెస్‌లో Laravel మరియు మోడల్ కలపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-81"></span><details class="t" id="p10-t81"><summary>2. REST APIs and JWT<small>రెస్ట్ మరియు జేడబ్ల్యూటీ</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>సర్వీసులు ఒకదానికొకటి ఎలా నమ్ముతాయి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>REST అంటే రిసోర్స్ URL, HTTP క్రియ, JSON. JWT సంతకం చేసిన టోకెన్: ఎవరు, ఎప్పుడు ముగుస్తుంది. AI సర్వీస్ టోకెన్ లేకుండా తెరవకూడదు. టోకెన్‌లో కస్టమర్ ఐడీ ఉంటే, ఆ ఐడీ రికార్డుకు సరిపోతుందా అని సర్వీస్ చూడాలి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+REST is the contract between Laravel and FastAPI. A JWT says who is calling. The service still checks that this caller may see this prescription.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> టోకెన్ ఉంటే ప్రతి రికార్డు చూడవచ్చు అని అనుకోవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-82"></span><details class="t" id="p10-t82"><summary>3. PostgreSQL, row locks, and JSONB<small>పోస్ట్‌గ్రెస్, రో లాక్, జేసన్‌బీ</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>MySQL తో పాటు Postgres ఎందుకు రెజ్యూమ్‌లో ఉంది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>PostgreSQL రిలేషనల్ డేటాబేస్. JSONB అంటే ఇండెక్స్ చేయగల JSON. రో లాక్ అంటే ఒక రోను ఇద్దరు కలిసి అప్‌డేట్ చేయకుండా పట్టుకోవడం. Sightview రికార్డు MySQL. Postgres సైనెక్రాన్ మరియు ఇతర ప్లాట్‌ఫామ్ పని. రెండూ ఒకే డేటాబేస్ అని చెప్పకండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+PostgreSQL is the database I used on earlier platform work, including row locks and JSONB. Sightview&#x27;s optical records are MySQL. I do not merge those two facts.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ప్రతి జాబ్‌కు Postgres అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-83"></span><details class="t" id="p10-t83"><summary>4. Docker and Kubernetes<small>డాకర్ మరియు కుబెర్నెటీస్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>కంటైనర్ మరియు ఆర్కెస్ట్రేటర్ తేడా.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Docker యాప్‌ను ఇమేజ్‌గా ప్యాక్ చేస్తుంది. Chotanews సర్వీసులు డాకర్ ఇమేజ్‌లు, AWS పై. Kubernetes ఆ ఇమేజ్‌లను చాలా మెషిన్లపై నడిపి, చనిపోతే మళ్లీ లేపుతుంది. ఒకటి లేదా రెండు సర్వీసులకు కుబెర్నెటీస్ తప్పనిసరి కాదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Docker packages the service. On Chotanews the collection, validation, generation, and publishing services are Docker images on AWS. Kubernetes is what I would add when we need many machines and restarts, not on day one.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> రెండు కంటైనర్లకు కుబెర్నెటీస్ క్లస్టర్ కావాలి అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-84"></span><details class="t" id="p10-t84"><summary>5. AWS: EC2, S3, RDS, Lambda, CloudWatch<small>AWS సేవలు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>AWS అంటే ఒకే వస్తువు కాదు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>EC2 వర్చువల్ మెషిన్. S3 ఫైళ్లు. RDS మ్యానేజ్డ్ డేటాబేస్. Lambda చిన్న ఫంక్షన్, ఈవెంట్‌పై. CloudWatch లాగ్ మరియు మెట్రిక్. Sightview మరియు Chotanews AWS పై నడిచాయి. ఏ సేవ ఏ పనికి అని అడిగితే ఈ విభజన చెప్పండి. అన్నీ వాడాను అని ఒకే ఊపిరితో చెప్పకండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+EC2 is a virtual machine, S3 stores files, RDS is a managed database, Lambda is a short function, and CloudWatch holds logs. Both AI jobs ran on AWS. I name the service only for the job it did.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> AWS అనే పదంతో ఐదు సేవలు ప్రొడక్షన్‌లో ఉన్నాయి అని కప్పిపుచ్చడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-85"></span><details class="t" id="p10-t85"><summary>6. MLflow and Amazon SageMaker<small>ఎమ్‌ఎల్‌ఫ్లో మరియు సేజ్‌మేకర్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>మోడల్ శిక్షణ ట్రాక్ ఎక్కడ.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>MLflow ప్రయోగాలు, పారామీటర్లు, మోడల్ వెర్షన్ నమోదు చేస్తుంది. SageMaker AWS లో ట్రైన్ మరియు హోస్ట్ చేసే ప్లాట్‌ఫామ్. RAG సర్వీస్‌కు ఇవి తప్పనిసరి కాదు. ఫైన్-ట్యూన్ చేస్తే అప్పుడు కావాలి. 2021 ఫోర్కాస్ట్ classical ML. దాన్ని SageMaker అని పెంచకండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+MLflow tracks experiments. SageMaker trains and hosts models on AWS. I would bring them in when we fine-tune. The current RAG services do not require a training cluster.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> RAG API ని SageMaker పైప్‌లైన్ అని పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-86"></span><details class="t" id="p10-t86"><summary>7. OpenTelemetry and Arize Phoenix<small>ఓపెన్‌టెలిమెట్రీ మరియు అరైజ్ ఫీనిక్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>లాగ్ కాదు, ట్రేస్.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>OpenTelemetry ట్రేస్, మెట్రిక్, లాగ్‌కు ఒక స్టాండర్డ్. Phoenix LLM స్పాన్‌లను చూపిస్తుంది: రిట్రీవల్ ఎంత సేపు, మోడల్ ఎంత సేపు. ప్రిస్క్రిప్షన్ టెక్స్ట్ స్పాన్‌లో పడకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+OpenTelemetry is the tracing standard. Arize Phoenix shows LLM spans such as retrieval time and model time. I would keep prescription text out of those spans.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> పూర్తి ప్రాంప్ట్‌ను ట్రేస్‌లో పెట్టి, అది సురక్షితం అని అనుకోవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-87"></span><details class="t" id="p10-t87"><summary>8. GitHub Actions, Nginx, Next.js, TypeScript, and React<small>డెలివరీ మరియు ఫ్రంట్ ఎండ్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఫుల్ స్టాక్ అడిగితే.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>GitHub Actions CI: టెస్ట్, తర్వాత ఇమేజ్. Nginx ముందు రివర్స్ ప్రాక్సీ. React మరియు Next.js UI. TypeScript టైప్‌లు. AI సమాధానం UI లో చూపించవచ్చు. మోడల్ కీ UI లో ఉండకూడదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+GitHub Actions runs tests and builds the image. Nginx sits in front. React or Next.js is the UI. The browser shows the answer. It does not hold the model key.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> Next.js సర్వర్ కాంపోనెంట్‌లో రహస్యం లేకుండా కీ పెట్టడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-88"></span><details class="t" id="p10-t88"><summary>9. LLMOps<small>ఎల్ఎల్ఎంఆప్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>MLOps తో తేడా ఏమిటి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>LLMOps అంటే ప్రాంప్ట్ వెర్షన్, ట్రేస్, ఎవాల్యుయేషన్, ఖర్చు, మోడల్ మార్పు. మోడల్ వెయిట్స్ మార్చడం ఒక్కటే కాదు. ప్రాంప్ట్ మారితే కూడా గోల్డెన్ సెట్ నడపాలి. అది ఈ పదం యొక్క ఆచరణ.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+LLMOps is how I operate prompts and models: version the prompt, trace the call, score a golden set, and watch cost. A prompt change is a release.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> మోడల్ డిప్లాయ్ చేస్తే LLMOps అయింది అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-89"></span><details class="t" id="p10-t89"><summary>10. PHP, Laravel, Symfony, and CodeIgniter<small>పాత బ్యాకెండ్ స్టాక్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>15 సంవత్సరాలు ఇక్కడి నుండి వస్తాయి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>PHP భాష. Laravel, Symfony, CodeIgniter ఫ్రేమ్‌వర్క్స్. Sightview బిజినెస్ యాప్ Laravel. సైనెక్రాన్‌లో Laravel మరియు CodeIgniter తో సర్వీస్ బౌండరీలు. ఇవి GenAI కావు. ఇవి సిస్టమ్ ఆఫ్ రికార్డ్ ఎలా కట్టాలో తెలిసిన అనుభవం.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+PHP and Laravel are the business-system years. On Sightview, Laravel still owns products, prescriptions, and customers. The new part is the FastAPI service beside it.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> Laravel తెలుసు కాబట్టి LLM తెలుసు అని కలపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-90"></span><details class="t" id="p10-t90"><summary>11. MySQL<small>మైఎస్‌క్యూఎల్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>Sightview నిజం ఇక్కడ ఉంది.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>MySQL రిలేషనల్ డేటాబేస్. ప్రొడక్ట్, ప్రిస్క్రిప్షన్, కస్టమర్ టేబుల్స్. API ఆ రోలను చదువుతుంది. మోడల్ ఆ రోలను ప్రాంప్ట్‌లో చూస్తుంది. అప్‌డేట్ Laravel ద్వారా.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+MySQL holds the optical records. The model reads a row through the service. Updates stay in the Laravel application.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> మోడల్ సమాధానాన్ని నేరుగా UPDATE క్వెరీగా నడపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-91"></span><details class="t" id="p10-t91"><summary>12. Payments: Razorpay, Stripe, and PayPal<small>పేమెంట్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>డబ్బు మరియు మోడల్ కలపకండి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ఇవి పాత కామర్స్ పని. Routledge మరియు MyNests బుల్లెట్లలో చెల్లింపులు ఉన్నాయి. మోడల్ చెల్లింపు ప్రారంభించకూడదు. చెల్లింపు ఇప్పటికే ఉన్న సర్వర్ పాత్, సంతకం, ధృవీకరణ.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Razorpay, Stripe, and PayPal are payment integrations from the commerce work. A model must not start a payment. That stays on the signed server path.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> చాట్‌లో &#x27;చెల్లించు&#x27; అంటే మోడల్ ఛార్జ్ చేస్తుంది అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-92"></span><details class="t" id="p10-t92"><summary>13. pandas, NumPy, and scikit-learn<small>పాండాస్, నమ్‌పై, సైకిట్-లెర్న్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>2021 పనికి ఈ మూడు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>pandas టేబుల్. NumPy సంఖ్యలు. scikit-learn క్లాసికల్ మోడల్స్. Apple డిమాండ్ ఫోర్కాస్ట్ ఇవి. GenAI స్టాక్ కాదు.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+pandas, NumPy, and scikit-learn were the 2021 forecasting stack for Apple device demand. I describe that as classical ML.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> వీటిని LangChain తో ఒకే వాక్యంలో కలపడం.</div>
+</div></details>
+  </div>
+</details>
+
+<details class="day-sec" data-day="152">
+  <summary class="day-summary">
+    <div class="day-title-wrap">
+      <span class="day-chevron">▸</span>
+      <span class="day-heading-text">Day 152: Walk through the jobs (ప్రతి ఉద్యోగాన్ని ఇంటర్వ్యూలో ఎలా నడపాలి)</span>
+    </div>
+    <div class="day-badge-wrap">
+      <span class="day-progress-badge" id="day-badge-152">0/9</span>
+    </div>
+  </summary>
+  <div class="day-body">
+    <span class="global-search-anchor" id="global-topic-10-93"></span><details class="t" id="p10-t93"><summary>1. Sightview optical platform<small>సైట్‌వ్యూ — మే 2026 నుండి అక్టోబర్ 2026</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఇటీవలి GenAI జాబ్. ఇక్కడే లోతుగా అడుగుతారు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>పాత్ర Software Engineer III. రెండు అంతస్తులు. Laravel మరియు MySQL లో ప్రొడక్ట్, ప్రిస్క్రిప్షన్, కస్టమర్. FastAPI రిట్రీవల్ మరియు జనరేషన్. LangChain ప్రాంప్ట్. LangGraph లోడ్, రిట్రీవ్, సమాధానం, ఆగు. మోడల్ MySQL రాయదు. AWS పై సర్వీస్. స్టాక్: Python, FastAPI, LLMs, LangChain, LangGraph, RAG, PHP, Laravel, MySQL, REST, AWS.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+At Sightview I split the optical platform. Laravel and MySQL own products, prescriptions, and customers. FastAPI answers over REST. LangChain holds the prompt. LangGraph loads the row, retrieves, answers, and stops. The model never writes a prescription. This was May to October 2026.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> వెక్టర్ డేటాబేస్, కుబెర్నెటీస్, ఫైన్-ట్యూన్ ఇక్కడ చేశాను అని జోడించడం. జాబ్ బుల్లెట్‌లో లేవు.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-94"></span><details class="t" id="p10-t94"><summary>2. Chotanews at Signitives Soft<small>చోటాన్యూస్ — ఆగస్ట్ 2024 నుండి ఏప్రిల్ 2026</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>పొడవైన AI ఉద్యోగం. 1 సంవత్సరం 9 నెలలు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>పాత్ర Sr PHP Developer. చోటాన్యూస్ సోషల్ పోస్ట్‌లను వార్తగా మారుస్తుంది. Twitter లేదా X, Facebook, ఇతర నెట్‌వర్క్‌లకు వేరు ఇన్‌జెస్ట్ అడాప్టర్. అన్నీ ఒకే అంతర్గత స్కీమా. తర్వాత sanity check, content validation, noise filter. పాస్ అయితేనే మోడల్ హెడ్‌లైన్, సారాంశం, సోర్స్, టైమ్ తో రికార్డ్ డ్రాఫ్ట్ చేస్తుంది. ఫెయిల్ పబ్లిష్ కాదు. FastAPI సర్వీసులు, డాకర్, AWS. LangChain ఈ జాబ్ బుల్లెట్‌లో లేదు. అడిగితే చెప్పకండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+Chotanews is one year and nine months. Each social network has an ingest adapter into one schema. Sanity check, validation, and noise filtering run first. A model drafts the news record only after that. Failed posts never publish. Services are FastAPI, Docker, on AWS. I do not put LangGraph on this job.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> చోటాన్యూస్‌ను Sightview లాగా LangGraph RAG అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-95"></span><details class="t" id="p10-t95"><summary>3. Synechron<small>సైనెక్రాన్ — ఆగస్ట్ 2023 నుండి మార్చి 2024</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఆర్కిటెక్ట్ పాత్ర, GenAI కాదు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Senior Backend Architect. Laravel మరియు CodeIgniter పై సర్వీస్ బౌండరీలు, REST కాంట్రాక్ట్‌లు. MySQL మరియు PostgreSQL క్వెరీలు. పీక్‌లో డేటాబేస్ CPU 35% తగ్గింది అని రెజ్యూమ్ చెప్తుంది. ఆ సంఖ్య అడిగితే ఏ క్వెరీ, ఏ కొలత అని చెప్పగలగాలి. చెప్పలేకపోతే సంఖ్యను మళ్లీ చెప్పకండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+At Synechron I set service boundaries and REST contracts on Laravel and CodeIgniter, and I worked on MySQL and PostgreSQL query cost. If I cite the 35 percent CPU drop, I should be ready to say which queries and how it was measured.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఈ ఉద్యోగంలో LLM ఉంది అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-96"></span><details class="t" id="p10-t96"><summary>4. Tricon and routledge.com<small>ట్రైకాన్ — డిసెంబర్ 2021 నుండి జూలై 2023</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఎంటర్‌ప్రైజ్ కామర్స్ ఉదాహరణ.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>routledge.com, Taylor &amp; Francis. లక్షల టైటిల్స్. చెక్‌అవుట్, కేటలాగ్, పేమెంట్ గేట్‌వేలు, ఇన్‌స్టిట్యూషనల్ ఇన్‌వాయిస్, CMS. ఇది స్కేల్ మరియు పేమెంట్ ఆర్కిటెక్చర్. GenAI కాదు. &#x27;మిలియన్ టైటిల్స్&#x27; అని చెప్తే క్యాష్, సెర్చ్, చెక్‌అవుట్ లేటెన్సీ గురించి ఒక నిర్ణయం సిద్ధంగా ఉంచండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+At Tricon I worked on routledge.com: catalog, checkout, payment gateways, and CMS at publisher scale. This is enterprise commerce, not Generative AI. I talk about latency and payment flows, not about LLMs.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఈ ప్లాట్‌ఫామ్‌పై RAG ఉంది అని కలపడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-97"></span><details class="t" id="p10-t97"><summary>5. TCS and Apple forecasting<small>టీసీఎస్ / ఫోరే — మార్చి 2021 నుండి నవంబర్ 2021</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ML ఉంది, GenAI లేదు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>Apple iPhone 13 డిమాండ్ మరియు సప్లై ఫోర్కాస్ట్. pandas, NumPy, scikit-learn. ఫలితం బ్యాకెండ్ API. ఎనిమిది నెలలు. దీన్ని రెండేళ్ల GenAI లెక్కలో పెట్టకండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+In 2021 I exposed classical demand forecasts for Apple through backend APIs, using pandas, NumPy, and scikit-learn. I keep those eight months out of the Generative AI total.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> ఫోర్కాస్ట్ మోడల్‌ను LLM అని పిలవడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-98"></span><details class="t" id="p10-t98"><summary>6. Earlier career, 2011 to 2020<small>ముందటి PHP సంవత్సరాలు</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>పాత పనిని ఒక నిమిషంలో ముగించాలి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>U&amp;Me, 2018–2020: EVERUS పేమెంట్ గేట్‌వే, క్రిప్టో మరియు ఫియట్, Node.js మరియు Laravel. Vertiv, 2016–2017: KFC సప్లై చైన్. STPL, 2013–2016: SchoolTime SaaS. Genesys, 2011–2013: PHP మాడ్యూల్స్. ఇవి బ్యాకెండ్ పునాది. AI ప్రశ్న వస్తే ఇక్కడ ఆగకండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+From 2011 to 2020 I built PHP and Laravel systems: a payment gateway, a KFC supply portal, and the SchoolTime SaaS. I summarize that in a minute and then return to the AI systems.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> పాత PHP పనిని AI ప్రాజెక్ట్‌గా మార్చి చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-99"></span><details class="t" id="p10-t99"><summary>7. MyNests highlighted project<small>మైనెస్ట్స్ — హైలైట్ ప్రాజెక్ట్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఉద్యోగం కాదు. ప్రాజెక్ట్ బుల్లెట్. కలపకండి.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>రెజ్యూమ్ దీన్ని హైలైట్ ప్రాజెక్ట్‌గా పెట్టింది, Sightview ఉద్యోగంగా కాదు. చెప్పేది: టెనెంట్ ఫిల్టర్‌తో RAG, సమాధానం తెచ్చిన వాక్యాలపైనే, లెడ్జర్ రాతకు మనిషి కన్ఫర్మేషన్. బిల్లింగ్, Razorpay, UPI, విజిటర్స్, KYC, S3 వాల్ట్ అదే ఉత్పత్తిలోని మాడ్యూల్స్. LangSmith, RAGAS, Phoenix అనే పేర్లు ఆ బుల్లెట్‌లో ఉన్నాయి. అడిగితే ట్రేస్, స్కోర్, స్పాన్ అని అర్థం చెప్పండి. Sightview తేదీలతో కలపకండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+MyNests is the highlighted project, not the Sightview job. Retrieval is filtered by tenant. The answer uses retrieved facts. A ledger write waits for a person. Billing, payments, visitors, KYC, and the S3 vault are modules of the same product. I do not describe it as the optical employer.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> MyNests ను Sightview కంపెనీ ప్రాజెక్ట్ అని చెప్పడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-100"></span><details class="t" id="p10-t100"><summary>8. Education line<small>బీటెక్, కంప్యూటర్ సైన్స్</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>చివరి వరుస. పొడవుగా చెప్పాల్సిన అవసరం లేదు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>B.Tech, Computer Science, JNTU లేదా గుర్తింపు పొందిన విశ్వవిద్యాలయం, ఇండియా. అడిగితే డిగ్రీ మరియు బ్రాంచ్. AI కోర్సు అని పెంచకండి.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+I have a B.Tech in Computer Science from a recognized university in India. I keep that to one sentence.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> డిగ్రీని AI స్పెషలైజేషన్ అని మార్చడం.</div>
+</div></details>
+    <span class="global-search-anchor" id="global-topic-10-101"></span><details class="t" id="p10-t101"><summary>9. If they attack the tool list<small>టూల్ లిస్ట్ మీద దాడి వస్తే చివరి సమాధానం</small></summary><div class="body">
+<h4>ఎందుకు అవసరం?</h4>
+<p>ఫీడ్‌బ్యాక్ వాక్యాన్ని ఇంటర్వ్యూలోనే అడగవచ్చు.</p>
+<h4>సరళమైన వివరణ</h4>
+<p>ఒప్పుకుని, వెంటనే డిజైన్‌కు వెళ్లండి. లిస్ట్ అంటే వివరించగల పేర్లు. షిప్ చేసిన డిజైన్ రెండు సిస్టమ్స్. ఒక పేరు అడిగితే ఈ ఫేజ్‌లోని కార్డ్ చెప్తుంది: అది ఏమిటి, ఎప్పుడు ఎంచుకుంటాను, షిప్ చేశానా లేదా.</p>
+<h4>ఉదాహరణ</h4>
+<pre>Interview లో ఇలా చెప్పండి:
+
+The list is what I can explain. The implementation is two systems. Chotanews gates social posts before a model drafts news. Sightview keeps MySQL as the system of record and stops LangGraph before a prescription write. Ask me any name on the list and I will say what it is and whether I shipped it.</pre>
+<div class="mistake"><b>సాధారణ తప్పు:</b> లిస్ట్‌ను కాపాడుతూ ప్రతి పేరుకు ప్రొడక్షన్ కథ కల్పించడం.</div>
+</div></details>
+  </div>
+</details>
+</div>
+<script>
+(function(){
+  var PHASE_NUM = 10;
+  var ACTIVE_USER_KEY = 'ai135_active_user';
+  var activeUser = localStorage.getItem(ACTIVE_USER_KEY) || 'naveen';
+
+  function getUserKey(user) {
+    return 'ai135_' + user + '_phase' + PHASE_NUM + '_status';
+  }
+
+  // Automatic migration from legacy un-namespaced key to naveen:
+  var legacyKey = 'ai135_phase' + PHASE_NUM + '_status';
+  if (localStorage.getItem(legacyKey) && !localStorage.getItem(getUserKey('naveen'))) {
+    localStorage.setItem(getUserKey('naveen'), localStorage.getItem(legacyKey));
+  }
+
+  var statusData = {};
+  function loadStatusData() {
+    try {
+      statusData = JSON.parse(localStorage.getItem(getUserKey(activeUser)) || '{}');
+    } catch(e) { statusData = {}; }
+  }
+  loadStatusData();
+
+  function saveStatus() {
+    try {
+      localStorage.setItem(getUserKey(activeUser), JSON.stringify(statusData));
+    } catch(e) {}
+  }
+
+  // Personal Notes Storage
+  function getNotesKey(user) {
+    return 'ai135_' + user + '_phase' + PHASE_NUM + '_notes';
+  }
+  var userNotes = {};
+  function loadUserNotes() {
+    try {
+      userNotes = JSON.parse(localStorage.getItem(getNotesKey(activeUser)) || '{}');
+    } catch(e) { userNotes = {}; }
+  }
+  loadUserNotes();
+
+  function saveUserNotes() {
+    try {
+      localStorage.setItem(getNotesKey(activeUser), JSON.stringify(userNotes));
+    } catch(e) {}
+  }
+
+  function showToast(msg) {
+    var toast = document.getElementById('profile-toast');
+    if (toast) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(function() { toast.classList.remove('show'); }, 2200);
+    }
+  }
+
+  function switchUser(newUser) {
+    if (newUser === activeUser) return;
+    activeUser = newUser;
+    localStorage.setItem(ACTIVE_USER_KEY, activeUser);
+    loadStatusData();
+    loadUserNotes();
+    applyStatusToDOM();
+    applyNotesToDOM();
+    updateCountsAndFilter();
+    updateUserUI();
+    resumeUserClass();
+    showToast((activeUser === 'naveen' ? '👨‍💻 Naveen' : '👩‍💻 Durga') + ' ప్రొఫైల్‌కి మారారు!');
+  }
+
+  function applyStatusToDOM() {
+    ds.forEach(function(d, idx) {
+      var key = 't_' + idx;
+      var st = statusData[key] || 'start';
+      d.setAttribute('data-status', st);
+      updateTopicStatusIcons(d, st);
+    });
+  }
+
+  function calcUserPct(u) {
+    try {
+      var data = JSON.parse(localStorage.getItem(getUserKey(u)) || '{}');
+      var done = 0;
+      var total = ds.length;
+      for (var k in data) {
+        if (data[k] === 'done') done++;
+        else if (data[k] === 'archive') total--;
+      }
+      return total > 0 ? Math.round((done / total) * 100) : 0;
+    } catch(e) { return 0; }
+  }
+
+  function updateUserUI() {
+    var topUserName = document.getElementById('nav-active-user-name');
+    var topUserAvatar = document.getElementById('nav-active-user-avatar');
+    if (topUserName) {
+      topUserName.textContent = (activeUser === 'naveen' ? 'Naveen' : 'Durga');
+    }
+    if (topUserAvatar) {
+      topUserAvatar.textContent = (activeUser === 'naveen' ? '👨‍💻' : '👩‍💻');
+    }
+
+    var userBtns = document.querySelectorAll('.user-btn');
+    userBtns.forEach(function(btn) {
+      var u = btn.getAttribute('data-user');
+      btn.classList.toggle('active', u === activeUser);
+    });
+
+    var navSummary = document.getElementById('user-naveen-summary');
+    var durSummary = document.getElementById('user-durga-summary');
+    if (navSummary) navSummary.textContent = calcUserPct('naveen') + '% పూర్తయింది';
+    if (durSummary) durSummary.textContent = calcUserPct('durga') + '% పూర్తయింది';
+  }
+
+  var currentTab = 'all';
+  var q = document.getElementById('q');
+  var ds = [].slice.call(document.querySelectorAll('details.t'));
+  var daySecs = [].slice.call(document.querySelectorAll('details.day-sec'));
+
+  var labels = {
+    start: { pill: '⚪ Start', cls: 'pill-start' },
+    progress: { pill: '⏳ In Progress', cls: 'pill-progress' },
+    done: { pill: '✅ Completed', cls: 'pill-done' },
+    archive: { pill: '📦 Archived', cls: 'pill-archive' }
+  };
+
+  var cycleOrder = ['start', 'progress', 'done', 'archive'];
+
+  ds.forEach(function(d, idx) {
+    var key = 't_' + idx;
+    var st = statusData[key] || 'start';
+    d.setAttribute('data-topic-id', key);
+    d.setAttribute('data-status', st);
+
+    var summary = d.querySelector('summary');
+    if (summary) {
+      var contentWrapper = summary.querySelector('.summary-content');
+      if (!contentWrapper) {
+        contentWrapper = document.createElement('div');
+        contentWrapper.className = 'summary-content';
+        while (summary.firstChild) {
+          contentWrapper.appendChild(summary.firstChild);
+        }
+        summary.appendChild(contentWrapper);
+      }
+
+      var iconGroup = summary.querySelector('.status-icon-group');
+      if (!iconGroup) {
+        iconGroup = document.createElement('div');
+        iconGroup.className = 'status-icon-group';
+        iconGroup.title = 'స్థితిని మార్చండి (Change Status)';
+        iconGroup.innerHTML = 
+          '<button type="button" class="st-icon-btn btn-start' + (st === 'start' ? ' active' : '') + '" data-status="start" title="⚪ Start (ప్రారంభించండి)">⚪</button>' +
+          '<button type="button" class="st-icon-btn btn-progress' + (st === 'progress' ? ' active' : '') + '" data-status="progress" title="⏳ In Progress (చదువుతున్నాను)">⏳</button>' +
+          '<button type="button" class="st-icon-btn btn-done' + (st === 'done' ? ' active' : '') + '" data-status="done" title="✅ Completed (పూర్తయింది)">✅</button>' +
+          '<button type="button" class="st-icon-btn btn-archive' + (st === 'archive' ? ' active' : '') + '" data-status="archive" title="📦 Archive (ఆర్కైవ్)">📦</button>';
+        summary.appendChild(iconGroup);
+
+        var iconBtns = iconGroup.querySelectorAll('.st-icon-btn');
+        iconBtns.forEach(function(btn) {
+          btn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            var targetStatus = btn.getAttribute('data-status');
+            setTopicStatus(key, targetStatus);
+          });
+        });
+      }
+    }
+
+    var body = d.querySelector('.body');
+    if (body) {
+
+
+      // Notes box
+      var notesBox = body.querySelector('.topic-notes-box');
+      if (!notesBox) {
+        notesBox = document.createElement('div');
+        notesBox.className = 'topic-notes-box';
+        notesBox.innerHTML = '<div class="notes-header">' +
+          '<span class="notes-title">📝 నా నోట్స్ (My Personal Notes):</span>' +
+          '<span class="notes-status-hint">సేవ్ అయింది ✓</span>' +
+          '</div>' +
+          '<textarea class="notes-textarea" placeholder="మీ వ్యక్తిగత నోట్స్, ముఖ్యమైన పాయింట్లు ఇక్కడ రాసుకోండి (ఆటో-సేవ్ అవుతుంది)…"></textarea>';
+        body.appendChild(notesBox);
+
+        var textarea = notesBox.querySelector('.notes-textarea');
+        var hint = notesBox.querySelector('.notes-status-hint');
+        textarea.value = userNotes[key] || '';
+
+        textarea.addEventListener('input', function() {
+          userNotes[key] = textarea.value;
+          saveUserNotes();
+          hint.classList.add('saved');
+          setTimeout(function() { hint.classList.remove('saved'); }, 1200);
+          updateNoteBadge(d, textarea.value);
+        });
+      }
+
+      // Topic Navigation Footer (Previous, Next, Complete & Next)
+      var navFooter = body.querySelector('.topic-nav-footer');
+      if (!navFooter) {
+        navFooter = document.createElement('div');
+        navFooter.className = 'topic-nav-footer';
+        var hasPrev = (idx > 0 || PHASE_NUM > 1);
+        var prevLabel = (idx > 0) ? '<span>←</span> Previous Class' : '<span>←</span> Phase ' + (PHASE_NUM - 1);
+        var hasNext = (idx < ds.length - 1 || PHASE_NUM < 10);
+        var nextLabel = (idx < ds.length - 1) ? 'Next Class <span>→</span>' : 'Phase ' + (PHASE_NUM + 1) + ' <span>→</span>';
+
+        navFooter.innerHTML = '<div class="topic-nav-left">' +
+          '<button type="button" class="t-nav-btn btn-prev"' + (!hasPrev ? ' disabled' : '') + '>' + prevLabel + '</button>' +
+          '</div>' +
+          '<div class="topic-nav-right">' +
+          '<button type="button" class="t-nav-btn btn-next"' + (!hasNext ? ' disabled' : '') + '>' + nextLabel + '</button>' +
+          '<button type="button" class="t-nav-btn btn-complete-next"' + (!hasNext ? ' disabled' : '') + '><span>✅</span> Complete & Next <span>→</span></button>' +
+          '</div>';
+        body.appendChild(navFooter);
+
+        var prevBtn = navFooter.querySelector('.btn-prev');
+        if (prevBtn && hasPrev) {
+          prevBtn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            if (idx > 0) {
+              goToTopic(idx - 1, false);
+            } else if (PHASE_NUM > 1) {
+              window.location.href = 'telugu-phase-' + (PHASE_NUM - 1) + '.html';
+            }
+          });
+        }
+
+        var nextBtn = navFooter.querySelector('.btn-next');
+        if (nextBtn && hasNext) {
+          nextBtn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            if (idx < ds.length - 1) {
+              goToTopic(idx + 1, false);
+            } else if (PHASE_NUM < 10) {
+              window.location.href = 'telugu-phase-' + (PHASE_NUM + 1) + '.html';
+            }
+          });
+        }
+
+        var compNextBtn = navFooter.querySelector('.btn-complete-next');
+        if (compNextBtn && hasNext) {
+          compNextBtn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            if (idx < ds.length - 1) {
+              goToTopic(idx + 1, idx);
+            } else if (PHASE_NUM < 10) {
+              setTopicStatus('t_' + idx, 'done');
+              window.location.href = 'telugu-phase-' + (PHASE_NUM + 1) + '.html';
+            }
+          });
+        }
+      }
+
+    }
+  });
+
+  function updateTopicStatusIcons(d, st) {
+    var iconBtns = d.querySelectorAll('.status-icon-group .st-icon-btn');
+    iconBtns.forEach(function(b) {
+      var s = b.getAttribute('data-status');
+      if (s === st) {
+        b.classList.add('active');
+      } else {
+        b.classList.remove('active');
+      }
+    });
+  }
+
+  function setTopicStatus(key, newSt) {
+    statusData[key] = newSt;
+    saveStatus();
+
+    var d = document.querySelector('details.t[data-topic-id="' + key + '"]');
+    if (d) {
+      d.setAttribute('data-status', newSt);
+      updateTopicStatusIcons(d, newSt);
+    }
+    updateCountsAndFilter();
+    updateUserUI();
+  }
+
+  function updateCountsAndFilter() {
+    var counts = { all: 0, start: 0, progress: 0, done: 0, archive: 0 };
+    ds.forEach(function(d) {
+      var st = d.getAttribute('data-status') || 'start';
+      if (st in counts) {
+        counts[st]++;
+      } else {
+        counts.start++;
+      }
+    });
+    var activeTotal = counts.start + counts.progress + counts.done;
+    counts.all = activeTotal;
+
+    document.getElementById('cnt-all').textContent = counts.all;
+    document.getElementById('cnt-start').textContent = counts.start;
+    document.getElementById('cnt-progress').textContent = counts.progress;
+    document.getElementById('cnt-done').textContent = counts.done;
+    document.getElementById('cnt-archive').textContent = counts.archive;
+
+    var pct = activeTotal ? Math.round((counts.done / activeTotal) * 100) : 0;
+    document.getElementById('prog-bar').style.width = pct + '%';
+    document.getElementById('prog-pct').textContent = pct + '% పూర్తయింది';
+    document.getElementById('prog-ratio').textContent = counts.done + ' / ' + activeTotal + ' టాపిక్స్';
+
+    var searchVal = (q ? q.value.toLowerCase().trim() : '');
+
+    var visibleCount = 0;
+    ds.forEach(function(d) {
+      var st = d.getAttribute('data-status') || 'start';
+      var matchTab = false;
+      if (currentTab === 'all') {
+        matchTab = (st !== 'archive');
+      } else {
+        matchTab = (st === currentTab);
+      }
+      var matchSearch = (!searchVal || d.textContent.toLowerCase().indexOf(searchVal) > -1);
+      var visible = matchTab && matchSearch;
+      d.classList.toggle('hide', !visible);
+      if (visible) visibleCount++;
+      if (searchVal && visible) d.open = true;
+    });
+
+    daySecs.forEach(function(daySec) {
+      var dayTopics = [].slice.call(daySec.querySelectorAll('details.t'));
+      var dayDone = 0;
+      var dayVisible = 0;
+      var dayTotal = 0;
+
+      dayTopics.forEach(function(d) {
+        var st = d.getAttribute('data-status') || 'start';
+        if (st !== 'archive') dayTotal++;
+        if (st === 'done') dayDone++;
+        if (!d.classList.contains('hide')) dayVisible++;
+      });
+
+      var badge = daySec.querySelector('.day-progress-badge');
+      if (badge) {
+        var isAllDone = (dayDone === dayTotal && dayTotal > 0);
+        badge.textContent = dayDone + '/' + dayTotal + (isAllDone ? ' ✅' : '');
+        badge.className = 'day-progress-badge' + (isAllDone ? ' all-done' : (dayDone > 0 ? ' has-done' : ''));
+      }
+
+      if (searchVal && dayVisible > 0) {
+        daySec.open = true;
+      }
+
+      daySec.classList.toggle('hide', dayVisible === 0);
+    });
+
+    var emptyMsg = document.getElementById('empty-tab-msg');
+    if (!emptyMsg) {
+      emptyMsg = document.createElement('div');
+      emptyMsg.id = 'empty-tab-msg';
+      emptyMsg.className = 'empty-tab-msg hide';
+      var wrap = document.querySelector('.wrap');
+      if (wrap) wrap.appendChild(emptyMsg);
+    }
+    if (visibleCount === 0) {
+      emptyMsg.classList.remove('hide');
+      if (searchVal) {
+        emptyMsg.textContent = '"' + searchVal + '" శోధనకు సరిపోలే టాపిక్స్ లేవు.';
+      } else if (currentTab === 'done') {
+        emptyMsg.textContent = 'ఇంకా ఏ టాపిక్ పూర్తికాలేదు. టాపిక్స్ చదివి "Completed" గా మార్చండి!';
+      } else if (currentTab === 'progress') {
+        emptyMsg.textContent = 'ప్రస్తుతం చదువుతున్న (In Progress) టాపిక్స్ ఏవీ లేవు.';
+      } else if (currentTab === 'archive') {
+        emptyMsg.textContent = 'ఆర్కైవ్‌లో ఏ టాపిక్స్ లేవు. మీకు ప్రస్తుతం అవసరం లేని టాపిక్స్‌ను "Archive" గా మార్చి ఇక్కడ దాచుకోవచ్చు.';
+      } else {
+        emptyMsg.textContent = 'టాపిక్స్ ఏవీ లేవు.';
+      }
+    } else {
+      emptyMsg.classList.add('hide');
+    }
+  }
+
+  document.querySelectorAll('.explain-tabs').forEach(function(group) {
+    var buttons = [].slice.call(group.querySelectorAll('.explain-tab'));
+    buttons.forEach(function(button) { button.addEventListener('click', function() {
+      buttons.forEach(function(item) { var selected = item === button; item.setAttribute('aria-selected', selected ? 'true' : 'false'); var pane = document.getElementById(item.getAttribute('data-pane')); if (pane) pane.hidden = !selected; });
+    }); });
+  });
+
+  var tabBtns = [].slice.call(document.querySelectorAll('.tab-btn'));
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      tabBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentTab = btn.getAttribute('data-tab');
+      updateCountsAndFilter();
+    });
+  });
+
+  if (q) {
+    q.addEventListener('input', function() {
+      updateCountsAndFilter();
+    });
+  }
+
+  var openAll = false;
+  var allBtn = document.getElementById('all');
+  if (allBtn) {
+    allBtn.addEventListener('click', function() {
+      openAll = !openAll;
+      daySecs.forEach(function(sec) {
+        if (!sec.classList.contains('hide')) sec.open = openAll;
+      });
+      ds.forEach(function(d) {
+        if (!d.classList.contains('hide')) d.open = openAll;
+      });
+    });
+  }
+
+  
+  // Modal Open / Close Logic
+  var modalEl = document.getElementById('header-modal');
+  var openPopupBtn = document.getElementById('open-popup-btn');
+  var closeModalBtn = document.getElementById('close-modal-btn');
+  var doneModalBtn = document.getElementById('done-modal-btn');
+
+  function openModal() {
+    if (modalEl) modalEl.classList.remove('hide');
+  }
+  function closeModal() {
+    if (modalEl) modalEl.classList.add('hide');
+  }
+
+  if (openPopupBtn) openPopupBtn.addEventListener('click', openModal);
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+  if (doneModalBtn) doneModalBtn.addEventListener('click', closeModal);
+
+  if (modalEl) {
+    modalEl.addEventListener('click', function(e) {
+      if (e.target === modalEl) closeModal();
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modalEl && !modalEl.classList.contains('hide')) {
+      closeModal();
+    }
+    if (e.key === '/' && document.activeElement !== q && q) {
+      e.preventDefault();
+      q.focus();
+    }
+  });
+
+  
+  var profSwitchBtn = document.getElementById('prof-switch-btn');
+  if (profSwitchBtn) {
+    profSwitchBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var nextUser = (activeUser === 'naveen' ? 'durga' : 'naveen');
+      switchUser(nextUser);
+    });
+  }
+
+  var userBtns = document.querySelectorAll('.user-btn');
+  userBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var u = btn.getAttribute('data-user');
+      switchUser(u);
+    });
+  });
+
+
+  function updateNoteBadge(d, noteText) {
+    var summary = d.querySelector('summary');
+    if (!summary) return;
+    var badge = summary.querySelector('.note-badge');
+    if (noteText && noteText.trim().length > 0) {
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'note-badge';
+        badge.textContent = '📝';
+        badge.title = 'ఈ టాపిక్‌లో మీ నోట్స్ ఉన్నాయి';
+        var cw = summary.querySelector('.summary-content') || summary;
+        cw.appendChild(badge);
+      }
+    } else {
+      if (badge) badge.remove();
+    }
+  }
+
+  function applyNotesToDOM() {
+    ds.forEach(function(d, idx) {
+      var key = 't_' + idx;
+      var textarea = d.querySelector('.notes-textarea');
+      if (textarea) textarea.value = userNotes[key] || '';
+      updateNoteBadge(d, userNotes[key] || '');
+    });
+  }
+
+  // === RESUME LAST OPEN CLASS / DAY FEATURE ===
+  var OPEN_DAY_KEY = function() { return 'ai135_' + activeUser + '_phase' + PHASE_NUM + '_open_day'; };
+  var OPEN_TOPIC_KEY = function() { return 'ai135_' + activeUser + '_phase' + PHASE_NUM + '_open_topic'; };
+
+  function setupClassTracking() {
+    daySecs.forEach(function(sec) {
+      sec.addEventListener('toggle', function() {
+        if (sec.open) {
+          localStorage.setItem(OPEN_DAY_KEY(), sec.getAttribute('data-day'));
+        }
+      });
+    });
+
+    ds.forEach(function(d) {
+      d.addEventListener('toggle', function() {
+        if (d.open) {
+          localStorage.setItem(OPEN_TOPIC_KEY(), d.getAttribute('data-topic-id'));
+          var parentDay = d.closest('details.day-sec');
+          if (parentDay) {
+            localStorage.setItem(OPEN_DAY_KEY(), parentDay.getAttribute('data-day'));
+          }
+        }
+      });
+    });
+  }
+
+  function resumeUserClass() {
+    var savedDay = localStorage.getItem(OPEN_DAY_KEY());
+    var savedTopic = localStorage.getItem(OPEN_TOPIC_KEY());
+
+    if (savedDay) {
+      var targetDay = document.querySelector('details.day-sec[data-day="' + savedDay + '"]');
+      if (targetDay) {
+        targetDay.open = true;
+      }
+    }
+    if (savedTopic) {
+      var targetTopic = document.querySelector('details.t[data-topic-id="' + savedTopic + '"]');
+      if (targetTopic) {
+        targetTopic.open = true;
+        var pDay = targetTopic.closest('details.day-sec');
+        if (pDay) pDay.open = true;
+        setTimeout(function() {
+          targetTopic.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 150);
+      }
+    }
+  }
+
+  // === NEXT / PREVIOUS TOPIC NAVIGATION LOGIC ===
+  function getCurrentActiveIndex() {
+    for (var i = 0; i < ds.length; i++) {
+      if (ds[i].open) return i;
+    }
+    for (var i = 0; i < ds.length; i++) {
+      if (ds[i].getAttribute('data-status') === 'progress') return i;
+    }
+    var saved = localStorage.getItem(OPEN_TOPIC_KEY());
+    if (saved && saved.indexOf('t_') === 0) {
+      var sIdx = parseInt(saved.replace('t_', ''), 10);
+      if (!isNaN(sIdx) && sIdx >= 0 && sIdx < ds.length) return sIdx;
+    }
+    for (var j = 0; j < ds.length; j++) {
+      var st = ds[j].getAttribute('data-status');
+      if (st !== 'done' && st !== 'archive') return j;
+    }
+    return 0;
+  }
+
+  function goToTopic(idx, markCompleteCurrent) {
+    if (idx < 0 || idx >= ds.length) return;
+    
+    // Close other open topics so user is focused on the target topic
+    ds.forEach(function(d, i) {
+      if (i !== idx && d.open) {
+        d.open = false;
+      }
+    });
+
+    if (markCompleteCurrent !== false && markCompleteCurrent !== undefined) {
+      setTopicStatus('t_' + markCompleteCurrent, 'done');
+    }
+
+    var targetTopic = ds[idx];
+    if (!targetTopic) return;
+
+    var parentDay = targetTopic.closest('details.day-sec');
+    if (parentDay) parentDay.open = true;
+
+    targetTopic.open = true;
+
+    var curSt = targetTopic.getAttribute('data-status') || 'start';
+    if (curSt === 'start') {
+      setTopicStatus('t_' + idx, 'progress');
+    }
+
+    localStorage.setItem(OPEN_TOPIC_KEY(), 't_' + idx);
+    if (parentDay) {
+      localStorage.setItem(OPEN_DAY_KEY(), parentDay.getAttribute('data-day'));
+    }
+
+    setTimeout(function() {
+      targetTopic.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+
+    showToast('📖 క్లాస్ ' + (idx + 1) + ' కి మారారు!');
+  }
+
+  // Top bar Previous Class Button
+  var navPrevBtn = document.getElementById('nav-prev-btn');
+  if (navPrevBtn) {
+    navPrevBtn.addEventListener('click', function() {
+      var curIdx = getCurrentActiveIndex();
+      if (curIdx > 0) {
+        goToTopic(curIdx - 1, false);
+      } else if (PHASE_NUM > 1) {
+        showToast('మునుపటి Phase ' + (PHASE_NUM - 1) + ' కి వెళ్తున్నారు…');
+        setTimeout(function() {
+          window.location.href = 'telugu-phase-' + (PHASE_NUM - 1) + '.html';
+        }, 300);
+      } else {
+        showToast('⚠️ ఇది మొదటి క్లాస్! (First Class)');
+      }
+    });
+  }
+
+  // Top bar Next Class Button
+  var navResumeBtn = document.getElementById('nav-resume-btn');
+  if (navResumeBtn) {
+    navResumeBtn.addEventListener('click', function() {
+      var curIdx = getCurrentActiveIndex();
+      if (ds[curIdx] && ds[curIdx].open) {
+        if (curIdx + 1 < ds.length) {
+          goToTopic(curIdx + 1, false);
+        } else if (PHASE_NUM < 10) {
+          showToast('ఈ Phase పూర్తయింది! తర్వాతి Phase ' + (PHASE_NUM + 1) + ' కి వెళ్తున్నారు…');
+          setTimeout(function() {
+            window.location.href = 'telugu-phase-' + (PHASE_NUM + 1) + '.html';
+          }, 350);
+        } else {
+          showToast('🎉 అభినందనలు! పూర్తి 145 రోజుల రోడ్‌మ్యాప్ పూర్తయింది!');
+        }
+      } else {
+        goToTopic(curIdx, false);
+      }
+    });
+  }
+
+  // === EXPORT / IMPORT (BACKUP & RESTORE) ===
+  var expBtn = document.getElementById('export-backup-btn');
+  if (expBtn) {
+    expBtn.addEventListener('click', function() {
+      var backup = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('ai135_') === 0) {
+          backup[k] = localStorage.getItem(k);
+        }
+      }
+      var blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'ai135_roadmap_backup_' + (new Date().toISOString().slice(0, 10)) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 మొత్తం నోట్స్ & ప్రోగ్రెస్ బ్యాకప్ డౌన్‌లోడ్ అయింది!');
+    });
+  }
+
+  var impInput = document.getElementById('import-backup-input');
+  if (impInput) {
+    impInput.addEventListener('change', function(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          var data = JSON.parse(evt.target.result);
+          var count = 0;
+          for (var k in data) {
+            if (k.indexOf('ai135_') === 0) {
+              localStorage.setItem(k, data[k]);
+              count++;
+            }
+          }
+          showToast('✅ ' + count + ' సెట్టింగ్స్ విజయవంతంగా రీస్టోర్ అయ్యాయి! రీలోడ్ అవుతోంది…');
+          setTimeout(function() { window.location.reload(); }, 1200);
+        } catch(err) {
+          alert('చెల్లని బ్యాకప్ ఫైల్! (Invalid backup file)');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  applyNotesToDOM();
+  setupClassTracking();
+  resumeUserClass();
+
+  updateUserUI();
+
+  updateCountsAndFilter();
+})();
+</script>
+<div id="profile-toast" class="profile-toast"></div>
+<script>
+(function () {
+  function openLinkedTopic() {
+    var anchor = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var topic = anchor && anchor.nextElementSibling;
+    if (topic && topic.matches('details.t')) topic.open = true;
+  }
+  window.addEventListener('DOMContentLoaded', openLinkedTopic);
+  window.addEventListener('hashchange', openLinkedTopic);
+})();
+</script>
+</body>
+</html>

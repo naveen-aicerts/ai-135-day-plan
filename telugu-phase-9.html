@@ -2096,7 +2096,8 @@ print(&quot;P99.9 (Worst Tail):&quot;, round(np.percentile(latencies, 99.9), 2),
 <h4>ఎందుకు అవసరం?</h4>
 <p>సర్వర్ CPU 80% దాటగానే లాటెన్సీ కొద్దిగా పెరగదు; అకస్మాత్తుగా నిలువుగా పైకి లేచి (Hockey Stick Curve) సర్వర్ స్తంభించిపోతుంది. ఎందుకు అలా జరుగుతుందో అర్థం కావాలి.</p>
 <h4>సరళమైన వివరణ</h4>
-<p>జాన్ లిటిల్ రూపొందించిన ఫార్ములా: $L = \lambda W$. <br>ఇక్కడ $L$ = సిస్టమ్‌లో ఉన్న మొత్తం రిక్వెస్టులు (Concurrency), $\lambda$ = రాక రేటు (Arrival Rate / RPS), $W$ = ఒక రిక్వెస్ట్ ముగియడానికి పట్టే సమయం (Latency). <br>M/M/1 క్యూయింగ్ మోడల్ ప్రకారం, సర్వర్ యుటిలైజేషన్ $ho = \lambda / \mu$ (ఇక్కడ $\mu$ = ప్రాసెసింగ్ సామర్థ్యం). <br>యుటిలైజేషన్ 90% దాటగానే క్యూ వెయిటింగ్ టైమ్ $W = 1 / (\mu - \lambda)$ ఇన్ఫినిటీ వైపు పరిగెడుతుంది. అందుకే సర్వర్లను ఎప్పుడూ 100% సామర్థ్యంతో నడపకూడదు; గరిష్టంగా 60-70% వద్దే ఆటో-స్కేలింగ్ ట్రిగ్గర్ అవ్వాలి.</p>
+<p>జాన్ లిటిల్ రూపొందించిన ఫార్ములా: $L = \lambda W$. <br>ఇక్కడ $L$ = సిస్టమ్‌లో ఉన్న మొత్తం రిక్వెస్టులు (Concurrency), $\lambda$ = రాక రేటు (Arrival Rate / RPS), $W$ = ఒక రిక్వెస్ట్ ముగియడానికి పట్టే సమయం (Latency). <br>M/M/1 క్యూయింగ్ మోడల్ ప్రకారం, సర్వర్ యుటిలైజేషన్ $
+ho = \lambda / \mu$ (ఇక్కడ $\mu$ = ప్రాసెసింగ్ సామర్థ్యం). <br>యుటిలైజేషన్ 90% దాటగానే క్యూ వెయిటింగ్ టైమ్ $W = 1 / (\mu - \lambda)$ ఇన్ఫినిటీ వైపు పరిగెడుతుంది. అందుకే సర్వర్లను ఎప్పుడూ 100% సామర్థ్యంతో నడపకూడదు; గరిష్టంగా 60-70% వద్దే ఆటో-స్కేలింగ్ ట్రిగ్గర్ అవ్వాలి.</p>
 <h4>ఉదాహరణ</h4>
 <pre># Little&#x27;s Law ద్వారా Concurrency లెక్కింపు
 def calculate_concurrent_users(rps, avg_latency_seconds):
@@ -4597,7 +4598,7 @@ print(&quot;200 మంది ఇంజనీర్ల మధ్య కనెక�
         navFooter.className = 'topic-nav-footer';
         var hasPrev = (idx > 0 || PHASE_NUM > 1);
         var prevLabel = (idx > 0) ? '<span>←</span> Previous Class' : '<span>←</span> Phase ' + (PHASE_NUM - 1);
-        var hasNext = (idx < ds.length - 1 || PHASE_NUM < 9);
+        var hasNext = (idx < ds.length - 1 || PHASE_NUM < 10);
         var nextLabel = (idx < ds.length - 1) ? 'Next Class <span>→</span>' : 'Phase ' + (PHASE_NUM + 1) + ' <span>→</span>';
 
         navFooter.innerHTML = '<div class="topic-nav-left">' +
@@ -4627,7 +4628,7 @@ print(&quot;200 మంది ఇంజనీర్ల మధ్య కనెక�
             ev.stopPropagation();
             if (idx < ds.length - 1) {
               goToTopic(idx + 1, false);
-            } else if (PHASE_NUM < 9) {
+            } else if (PHASE_NUM < 10) {
               window.location.href = 'telugu-phase-' + (PHASE_NUM + 1) + '.html';
             }
           });
@@ -4639,7 +4640,7 @@ print(&quot;200 మంది ఇంజనీర్ల మధ్య కనెక�
             ev.stopPropagation();
             if (idx < ds.length - 1) {
               goToTopic(idx + 1, idx);
-            } else if (PHASE_NUM < 9) {
+            } else if (PHASE_NUM < 10) {
               setTopicStatus('t_' + idx, 'done');
               window.location.href = 'telugu-phase-' + (PHASE_NUM + 1) + '.html';
             }
@@ -5021,7 +5022,7 @@ print(&quot;200 మంది ఇంజనీర్ల మధ్య కనెక�
       if (ds[curIdx] && ds[curIdx].open) {
         if (curIdx + 1 < ds.length) {
           goToTopic(curIdx + 1, false);
-        } else if (PHASE_NUM < 9) {
+        } else if (PHASE_NUM < 10) {
           showToast('ఈ Phase పూర్తయింది! తర్వాతి Phase ' + (PHASE_NUM + 1) + ' కి వెళ్తున్నారు…');
           setTimeout(function() {
             window.location.href = 'telugu-phase-' + (PHASE_NUM + 1) + '.html';
